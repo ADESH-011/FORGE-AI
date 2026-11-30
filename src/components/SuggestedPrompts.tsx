@@ -38,7 +38,7 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({ onSelectProm
     },
     {
       title: 'The Basics',
-      text: 'Tell me the basics of Forge and how MCP tools work',
+      text: 'Tell me the basics of Clarion and how MCP tools work',
       icon: Sparkles
     },
     {
@@ -116,8 +116,8 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({ onSelectProm
 
   return (
     <div className="space-y-2.5">
-      <div className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-400 uppercase tracking-wider">
-        <Sparkles className="w-3 h-3 text-violet-400" />
+      <div className="flex items-center gap-1.5 text-[11px] font-bold opacity-60 uppercase tracking-wider">
+        <Sparkles className="w-3 h-3 text-[#FF5A4E]" />
         <span>Quick Suggestions</span>
       </div>
 
@@ -128,14 +128,14 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({ onSelectProm
             <button
               key={idx}
               onClick={() => onSelectPrompt(p.text)}
-              className={`flex-shrink-0 group text-left px-3.5 py-2.5 rounded-xl transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 ${
+              className={`flex-shrink-0 group text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 ${
                 isPureBlack
-                  ? 'bg-[#121212] hover:bg-[#1a1a1a] text-[#ededed]'
-                  : 'bg-[#f4f4f5] hover:bg-[#e4e4e7] text-[#171717]'
+                  ? 'bg-[#192238] hover:bg-[#1D2740] border-[#F4F1EA]/12 hover:border-[#FF5A4E]/50 text-[#F4F1EA]'
+                  : 'bg-white hover:bg-[#FAF8F3] border-[#141B2D]/12 hover:border-[#FF5A4E]/50 text-[#141B2D]'
               }`}
             >
               <div className="flex items-center gap-2">
-                <span className="text-violet-400 group-hover:text-violet-300">
+                <span className="text-[#FF5A4E]">
                   <Icon className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-xs font-medium max-w-[170px] truncate">
