@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PromptTuningPreset, ThemeMode } from '../types';
-import { Sliders, X, Check, Sparkles, Zap, Shield, RotateCcw } from 'lucide-react';
+import { Sliders, X, Check, Sparkles, Shield, RotateCcw, Zap } from 'lucide-react';
 import { geminiService } from '../services/geminiService';
 import { audioCueService } from '../services/audioCueService';
 
@@ -47,7 +47,7 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
   theme,
   onPresetApplied
 }) => {
-  const isDark = theme === 'dark';
+  const isInkNavy = theme === 'dark';
   const initialPreset = geminiService.getTuningPreset();
 
   const [activePreset, setActivePreset] = useState<PromptTuningPreset>(initialPreset);
@@ -93,32 +93,35 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
     handleSelectPreset(PRESET_LIBRARY[0]);
   };
 
+  const mutedText = isInkNavy ? 'text-[#F4F1EA]/60' : 'text-[#141B2D]/60';
+  const divider = isInkNavy ? 'border-[#F4F1EA]/12' : 'border-[#141B2D]/12';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in">
-      <div 
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E1321]/75 backdrop-blur-sm p-4 animate-in fade-in">
+      <div
         className={`w-full max-w-lg rounded-2xl shadow-2xl border flex flex-col overflow-hidden ${
-          isDark 
-            ? 'bg-zinc-950 border-zinc-800 text-zinc-100' 
-            : 'bg-white border-zinc-200 text-zinc-900'
+          isInkNavy
+            ? 'bg-[#192238] border-[#F4F1EA]/15 text-[#F4F1EA]'
+            : 'bg-[#F4F1EA] border-[#141B2D]/15 text-[#141B2D]'
         }`}
       >
         {/* Header */}
-        <div className={`p-6 border-b flex items-center justify-between ${isDark ? 'border-zinc-800 bg-zinc-900/40' : 'border-zinc-200 bg-zinc-50'}`}>
+        <div className={`p-6 border-b ${divider} flex items-center justify-between ${isInkNavy ? 'bg-[#141B2D]/60' : 'bg-white/70'}`}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-              <Sliders className="w-5 h-5 text-purple-400" />
+            <div className="w-10 h-10 rounded-xl bg-[#FF5A4E]/15 border border-[#FF5A4E]/30 flex items-center justify-center">
+              <Sliders className="w-5 h-5 text-[#FF5A4E]" />
             </div>
             <div>
-              <h2 className="text-base font-semibold tracking-tight">AI Model Hyperparameter Tuning</h2>
-              <p className={`text-xs ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                Fine-tune Gemini 2.0 Flash inference profile & sampling parameters
+              <h2 className="text-base font-semibold tracking-tight">Clarion Model Hyperparameter Tuning</h2>
+              <p className={`text-xs ${mutedText}`}>
+                Fine-tune inference profile &amp; sampling parameters
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
             className={`p-2 rounded-lg transition-colors ${
-              isDark ? 'hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100' : 'hover:bg-zinc-100 text-zinc-500 hover:text-zinc-900'
+              isInkNavy ? 'hover:bg-[#141B2D] text-[#F4F1EA]/60 hover:text-[#F4F1EA]' : 'hover:bg-white text-[#141B2D]/60 hover:text-[#141B2D]'
             }`}
           >
             <X className="w-5 h-5" />
@@ -127,9 +130,8 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
 
         {/* Content */}
         <div className="p-6 space-y-6 overflow-y-auto max-h-[70vh]">
-          {/* Preset Buttons */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider mb-2.5 text-zinc-400">
+            <label className={`block text-xs font-semibold uppercase tracking-wider mb-2.5 ${mutedText}`}>
               Cognitive Presets
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -141,10 +143,10 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
                     onClick={() => handleSelectPreset(preset)}
                     className={`p-3 rounded-xl border text-left transition-all text-xs flex flex-col justify-between ${
                       isSelected
-                        ? 'border-purple-500 bg-purple-500/10 text-purple-300 font-semibold shadow-sm'
-                        : isDark
-                          ? 'border-zinc-800 hover:border-zinc-700 bg-zinc-900/40 text-zinc-300'
-                          : 'border-zinc-200 hover:border-zinc-300 bg-zinc-50 text-zinc-700'
+                        ? 'border-[#FF5A4E] bg-[#FF5A4E]/15 text-[#FF5A4E] font-semibold shadow-sm'
+                        : isInkNavy
+                          ? 'border-[#F4F1EA]/12 hover:border-[#F4F1EA]/25 bg-[#141B2D] text-[#F4F1EA]/80'
+                          : 'border-[#141B2D]/12 hover:border-[#141B2D]/25 bg-white text-[#141B2D]/80'
                     }`}
                   >
                     <span>{preset.name}</span>
@@ -155,14 +157,13 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
             </div>
           </div>
 
-          {/* Temperature Slider */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FF5A4E]" />
                 Temperature (Randomness vs Precision)
               </span>
-              <span className="font-mono font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400">
+              <span className="font-mono font-semibold px-2 py-0.5 rounded bg-[#FF5A4E]/15 text-[#FF5A4E]">
                 {temperature.toFixed(2)}
               </span>
             </div>
@@ -173,22 +174,21 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
               step="0.05"
               value={temperature}
               onChange={(e) => setTemperature(parseFloat(e.target.value))}
-              className="w-full accent-purple-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
+              className="w-full accent-[#FF5A4E] h-1.5 bg-[#141B2D]/40 rounded-lg cursor-pointer"
             />
-            <div className="flex justify-between text-[10px] text-zinc-500 font-mono">
+            <div className={`flex justify-between text-[10px] font-mono ${mutedText}`}>
               <span>0.0 (Deterministic)</span>
               <span>1.0 (Creative)</span>
             </div>
           </div>
 
-          {/* Top-P Slider */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5 text-cyan-400" />
+                <Shield className="w-3.5 h-3.5 text-[#FF5A4E]" />
                 Top-P (Nucleus Sampling)
               </span>
-              <span className="font-mono font-semibold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400">
+              <span className="font-mono font-semibold px-2 py-0.5 rounded bg-[#FF5A4E]/15 text-[#FF5A4E]">
                 {topP.toFixed(2)}
               </span>
             </div>
@@ -199,14 +199,13 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
               step="0.05"
               value={topP}
               onChange={(e) => setTopP(parseFloat(e.target.value))}
-              className="w-full accent-cyan-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
+              className="w-full accent-[#FF5A4E] h-1.5 bg-[#141B2D]/40 rounded-lg cursor-pointer"
             />
           </div>
 
-          {/* Reasoning Depth Selector */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-zinc-400">
-              Reasoning Depth & Speed
+            <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${mutedText}`}>
+              Reasoning Depth &amp; Speed
             </label>
             <div className="grid grid-cols-3 gap-2 text-xs">
               {(['rapid', 'balanced', 'deep_chain'] as const).map((mode) => (
@@ -215,10 +214,10 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
                   onClick={() => setReasoningDepth(mode)}
                   className={`p-2.5 rounded-xl border text-center transition-all capitalize font-medium ${
                     reasoningDepth === mode
-                      ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
-                      : isDark
-                        ? 'border-zinc-800 hover:border-zinc-700 bg-zinc-900/40 text-zinc-400'
-                        : 'border-zinc-200 hover:border-zinc-300 bg-zinc-50 text-zinc-600'
+                      ? 'border-emerald-500 bg-emerald-500/15 text-emerald-400'
+                      : isInkNavy
+                        ? 'border-[#F4F1EA]/12 hover:border-[#F4F1EA]/25 bg-[#141B2D] text-[#F4F1EA]/70'
+                        : 'border-[#141B2D]/12 hover:border-[#141B2D]/25 bg-white text-[#141B2D]/70'
                   }`}
                 >
                   {mode.replace('_', ' ')}
@@ -228,12 +227,12 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
           </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className={`p-5 border-t flex items-center justify-between ${isDark ? 'border-zinc-800 bg-zinc-900/30' : 'border-zinc-200 bg-zinc-50'}`}>
+        {/* Footer */}
+        <div className={`p-5 border-t ${divider} flex items-center justify-between ${isInkNavy ? 'bg-[#141B2D]/60' : 'bg-white/70'}`}>
           <button
             onClick={handleReset}
             className={`px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-colors ${
-              isDark ? 'hover:bg-zinc-800 text-zinc-400' : 'hover:bg-zinc-200 text-zinc-600'
+              isInkNavy ? 'hover:bg-[#192238] text-[#F4F1EA]/70' : 'hover:bg-[#F4F1EA] text-[#141B2D]/70'
             }`}
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -244,14 +243,14 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
             <button
               onClick={onClose}
               className={`px-4 py-2 rounded-xl text-xs font-medium transition-colors ${
-                isDark ? 'hover:bg-zinc-800 text-zinc-300' : 'hover:bg-zinc-100 text-zinc-700'
+                isInkNavy ? 'hover:bg-[#192238] text-[#F4F1EA]/80' : 'hover:bg-[#F4F1EA] text-[#141B2D]/80'
               }`}
             >
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white shadow-lg shadow-purple-500/20 flex items-center gap-1.5 transition-all"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-[#FF5A4E] hover:bg-[#FF4436] text-[#F4F1EA] shadow-coral-cta flex items-center gap-1.5 transition-all"
             >
               {saveSuccess ? (
                 <>
@@ -261,7 +260,7 @@ export const ModelTuningModal: React.FC<ModelTuningModalProps> = ({
               ) : (
                 <>
                   <Zap className="w-3.5 h-3.5" />
-                  Save & Apply
+                  Save &amp; Apply
                 </>
               )}
             </button>
