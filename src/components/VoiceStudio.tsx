@@ -43,16 +43,16 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
       
       {/* 1. Hero Headline (Enterprise SaaS style matching ZEGOCLOUD) */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-violet-600/10 text-violet-400 border border-violet-500/20">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#FF5A4E]/15 text-[#FF5A4E] border border-[#FF5A4E]/25">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Multimodal Voice AI Engine • Built by Tanmay (Adesh Srivastava)</span>
         </div>
 
         <h1 className={`text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight ${
-          isPureBlack ? 'text-white' : 'text-neutral-900'
+          isPureBlack ? 'text-[#F4F1EA]' : 'text-[#141B2D]'
         }`}>
           Next-Gen Conversational Voice AI <br />
-          <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-indigo-500 bg-clip-text text-transparent">
+          <span className="text-[#FF5A4E]">
             With Real MCP Tool Calling
           </span>
         </h1>
@@ -68,27 +68,27 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
           isPureBlack ? 'text-neutral-400' : 'text-neutral-700'
         }`}>
           <span className={`px-3 py-1 rounded-full border ${
-            isPureBlack ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'
+            isPureBlack ? 'bg-neutral-900 border-[#F4F1EA]/12' : 'bg-white border-neutral-200 shadow-sm'
           }`}>
             ⚡ &lt;25ms Audio Latency
           </span>
           <span className={`px-3 py-1 rounded-full border ${
-            isPureBlack ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'
+            isPureBlack ? 'bg-neutral-900 border-[#F4F1EA]/12' : 'bg-white border-neutral-200 shadow-sm'
           }`}>
             🛠️ Model Context Protocol (MCP)
           </span>
           <span className={`px-3 py-1 rounded-full border ${
-            isPureBlack ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'
+            isPureBlack ? 'bg-neutral-900 border-[#F4F1EA]/12' : 'bg-white border-neutral-200 shadow-sm'
           }`}>
             🤖 Gemini 3.6 Flash Native Tools
           </span>
           <span className={`px-3 py-1 rounded-full border ${
-            isPureBlack ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'
+            isPureBlack ? 'bg-neutral-900 border-[#F4F1EA]/12' : 'bg-white border-neutral-200 shadow-sm'
           }`}>
             🎙️ Hardware Echo Cancellation
           </span>
           <span className={`px-3 py-1 rounded-full border ${
-            isPureBlack ? 'bg-violet-950/40 border-violet-800/40 text-violet-300' : 'bg-violet-50 border-violet-200 text-violet-800'
+            isPureBlack ? 'bg-[#FF5A4E]/15 border-[#FF5A4E]/30 text-[#FF5A4E]' : 'bg-[#FF5A4E]/10 border-[#FF5A4E]/30 text-[#FF5A4E]'
           }`}>
             ✨ Voice: ElevenLabs (MwUMLXurEzSN7bIfIdXF)
           </span>
@@ -100,13 +100,13 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
         
         {/* Left Column: Interactive Voice Console (5 cols) */}
         <div className={`lg:col-span-5 p-6 rounded-3xl transition-all ${
-          isPureBlack ? 'bg-[#0d0d0d]' : 'bg-[#f7f7f9] shadow-sm'
+          isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white border border-[#141B2D]/12 shadow-sm'
         }`}>
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
               Live Voice Studio
             </span>
-            <span className="text-[10px] font-bold text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-full">
+            <span className="text-[10px] font-bold text-[#FF5A4E] bg-[#FF5A4E]/10 px-2 py-0.5 rounded-full">
               Full-Duplex RTC
             </span>
           </div>
@@ -134,7 +134,7 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
           </div>
 
           {/* Suggested Quick Prompts */}
-          <div className="mt-5 pt-4 border-t border-neutral-800/40">
+          <div className="mt-5 pt-4 border-t border-[#F4F1EA]/10">
             <SuggestedPrompts
               onSelectPrompt={onTextSubmit}
               theme={theme}
@@ -147,14 +147,14 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
           
           {/* MCP Tool Registry Box */}
           <div className={`p-6 rounded-3xl transition-all ${
-            isPureBlack ? 'bg-[#0d0d0d]' : 'bg-[#f7f7f9] shadow-sm'
+            isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white border border-[#141B2D]/12 shadow-sm'
           }`}>
             <div className="flex items-center justify-between pb-3">
               <div>
                 <h3 className="text-sm font-bold text-white">Active MCP Tool Registry</h3>
                 <p className="text-xs text-neutral-400">Connected tools available for real-time model invocation</p>
               </div>
-              <span className="text-[11px] font-mono font-bold text-violet-400">
+              <span className="text-[11px] font-mono font-bold text-[#FF5A4E]">
                 4 Tools Mounted
               </span>
             </div>
@@ -164,11 +164,11 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
                 <div
                   key={tool.name}
                   className={`p-3.5 rounded-2xl text-xs space-y-1.5 transition-colors ${
-                    isPureBlack ? 'bg-[#141414] hover:bg-[#1a1a1a]' : 'bg-white hover:bg-neutral-50 shadow-sm'
+                    isPureBlack ? 'bg-[#141B2D] hover:bg-[#1D2740]' : 'bg-white hover:bg-neutral-50 shadow-sm'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-violet-400">{tool.name}</span>
+                    <span className="font-mono font-bold text-[#FF5A4E]">{tool.name}</span>
                     <span className="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase bg-emerald-500/10 text-emerald-400">
                       Mounted
                     </span>
@@ -192,14 +192,14 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
             </div>
           ) : (
             <div className={`p-8 rounded-3xl text-center transition-all ${
-              isPureBlack ? 'bg-[#0d0d0d] text-neutral-400' : 'bg-[#f7f7f9] text-neutral-500'
+              isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12 text-neutral-400' : 'bg-white border border-[#141B2D]/12 text-neutral-500'
             }`}>
-              <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-violet-600/15 text-violet-400 font-bold">
+              <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-[#FF5A4E]/15 text-[#FF5A4E] font-bold">
                 <Zap className="w-6 h-6 animate-pulse" />
               </div>
-              <h4 className="font-bold text-sm text-white">Studio Action Deck Ready</h4>
-              <p className="text-xs text-neutral-400 mt-1 max-w-sm mx-auto">
-                Speak or type a command like "Book a cab to Central Station for the 6 PM train" to watch Forge orchestrate MCP tools live on screen.
+              <h4 className={`font-bold text-sm ${isPureBlack ? 'text-[#F4F1EA]' : 'text-[#141B2D]'}`}>Studio Action Deck Ready</h4>
+              <p className={`text-xs mt-1 max-w-sm mx-auto ${isPureBlack ? 'text-[#F4F1EA]/65' : 'text-[#141B2D]/65'}`}>
+                Speak or type a command like "Book a cab to Central Station for the 6 PM train" to watch Clarion orchestrate MCP tools live on screen.
               </p>
             </div>
           )}
