@@ -1,14 +1,20 @@
 {
-  "name": "agora-voice-copilot",
+  "name": "clarion-voice-copilot",
   "private": true,
   "version": "1.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
-    "build": "tsc && vite build && cp -r dist/assets . && cp dist/index.dev.html index.html",
-    "preview": "vite preview",
-    "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "dev": "npm --prefix planner run dev --",
+    "build": "npm --prefix planner run build",
+    "preview": "npm --prefix planner start --",
+    "test": "npm --prefix planner test",
+    "typecheck": "npm --prefix planner run typecheck",
+    "postinstall": "npm --prefix planner ci --no-audit --no-fund",
+    "voice:dev": "vite --host --open /index.dev.html",
+    "voice:build": "tsc && vite build",
+    "voice:preview": "vite preview --open /index.dev.html",
+    "voice:test": "node --test tests/*.test.mjs",
+    "voice:typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "agora-rtc-sdk-ng": "^4.22.2",
