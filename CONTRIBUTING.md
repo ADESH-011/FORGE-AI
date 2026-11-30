@@ -1,4 +1,4 @@
-# Contributing to FORGE-AI
+# Contributing to CLARION-AI
 
 1. Keep TypeScript compatible with strict `tsc --noEmit`.
 2. Add corresponding Node unit tests under `tests/*.test.mjs`.
