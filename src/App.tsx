@@ -11,13 +11,13 @@ import { orchestrator } from './services/voiceAgentOrchestrator';
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem('forge_theme') as ThemeMode;
+    const saved = (localStorage.getItem('clarion_theme') || localStorage.getItem('forge_theme')) as ThemeMode;
     return saved || 'dark';
   });
 
   // User Profile (Apple ID / Google ID / Personalized Executive Memory)
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
-    const saved = localStorage.getItem('forge_user');
+    const saved = localStorage.getItem('clarion_user');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -27,7 +27,7 @@ export default function App() {
     }
     return {
       name: 'Tanmay (Adesh Srivastava)',
-      email: 'forge.ai@gmail.com',
+      email: 'clarion.ai@gmail.com',
       avatar: '',
       provider: 'google',
       tier: 'Executive Diamond',
@@ -52,17 +52,21 @@ export default function App() {
   const [mcpLogs, setMcpLogs] = useState<MCPLogEntry[]>([]);
 
   const [agoraConfig, setAgoraConfig] = useState<AgoraConfig>(() => {
-    const saved = localStorage.getItem('forge_agora_config');
+    const saved = localStorage.getItem('clarion_agora_config') || localStorage.getItem('forge_agora_config');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        return {
+          ...parsed,
+          channel: parsed.channel === 'forge-voice-copilot' ? 'clarion-voice-copilot' : parsed.channel
+        };
       } catch (e) {
         // ignore
       }
     }
     return {
       appId: '',
-      channel: 'forge-voice-copilot',
+      channel: 'clarion-voice-copilot',
       token: '',
       uid: Math.floor(1000 + Math.random() * 9000)
     };
@@ -78,7 +82,7 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('forge_theme', theme);
+    localStorage.setItem('clarion_theme', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -95,6 +99,7 @@ export default function App() {
           confetti({
             particleCount: 40,
             spread: 60,
+            colors: ['#FF5A4E', '#F4F1EA', '#141B2D'],
             origin: { y: 0.7 }
           });
         }
@@ -122,17 +127,17 @@ export default function App() {
 
   const handleLogin = (user: UserProfile) => {
     setCurrentUser(user);
-    localStorage.setItem('forge_user', JSON.stringify(user));
+    localStorage.setItem('clarion_user', JSON.stringify(user));
     orchestrator.setUserProfile(user);
     const firstName = user.name.split(' ')[0];
-    const greetingText = `Welcome back, ${firstName}. What would you like to handle?`;
+    const greetingText = `Welcome back, ${firstName}. What would you like Clarion to handle?`;
     setAssistantSpeech(greetingText);
-    orchestrator.handleUserInput(`Hello Forge, I am ${firstName}`);
+    orchestrator.handleUserInput(`Hello Clarion, I am ${firstName}`);
   };
 
   const handleLogout = () => {
     setCurrentUser(null);
-    localStorage.removeItem('forge_user');
+    localStorage.removeItem('clarion_user');
   };
 
   // Smooth Circular Morphing Theme Transition
@@ -175,17 +180,9 @@ export default function App() {
     }
   };
 
-  const handleToggleAgora = async () => {
-    if (agoraConnected) {
-      await agoraVoiceService.disconnect();
-    } else {
-      await agoraVoiceService.connect(agoraConfig);
-    }
-  };
-
   const handleSaveAgoraConfig = (newConfig: AgoraConfig) => {
     setAgoraConfig(newConfig);
-    localStorage.setItem('forge_agora_config', JSON.stringify(newConfig));
+    localStorage.setItem('clarion_agora_config', JSON.stringify(newConfig));
   };
 
   const handleStartListening = () => {
@@ -201,15 +198,15 @@ export default function App() {
     orchestrator.handleUserInput(promptText);
   };
 
-  const isPureBlack = theme === 'dark';
+  const isInkNavy = theme === 'dark';
 
   return (
     <div className={`min-h-screen transition-colors duration-300 font-sans flex flex-col ${
-      isPureBlack
-        ? 'bg-[#000000] text-[#ededed]'
-        : 'bg-[#ffffff] text-[#111111]'
+      isInkNavy
+        ? 'bg-[#141B2D] text-[#F4F1EA] clarion-hero-glow-dark'
+        : 'bg-[#F4F1EA] text-[#141B2D] clarion-hero-glow-light'
     }`}>
-      {/* 1. Enterprise SaaS Navigation */}
+      {/* 1. Clarion Editorial Navigation */}
       <Navbar
         theme={theme}
         onToggleTheme={handleToggleTheme}
@@ -219,9 +216,10 @@ export default function App() {
         onOpenAuth={() => setIsAuthOpen(true)}
         currentUser={currentUser}
         volume={audioVolume}
+        onStartVoice={handleStartListening}
       />
 
-      {/* 2. Pure User Experience Window (No AI-made boxes, completely frictionless) */}
+      {/* 2. Clarion Hero & Interactive AI Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 md:py-10">
         <UserExperienceWindow
           voiceState={voiceState}
