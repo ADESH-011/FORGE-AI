@@ -1,4 +1,4 @@
-# FORGE-AI Subsystem Architecture
+# CLARION-AI Subsystem Architecture
 
 - `src/utils/audio`: Real-time VAD, ZCR, noise gate, PCM resampling, and ring buffering.
 - `src/utils/mcp`: Tool registry, schema guard, rate limiting, and circuit breakers.
