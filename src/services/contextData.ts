@@ -267,7 +267,7 @@ export const ACTIVE_JOURNEY_CONTEXT: JourneyDetails = {
     }
   ],
   audioTelemetry: {
-    channel: 'forge-executive-912',
+    channel: 'clarion-executive-912',
     sessionId: 'ag-live-89102-rtn',
     codec: 'Opus HD Full-Band (48 kHz)',
     sampleRate: '48,000 Hz / Stereo 2-Ch',
