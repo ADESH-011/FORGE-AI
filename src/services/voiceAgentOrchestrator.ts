@@ -245,7 +245,7 @@ export class VoiceAgentOrchestrator {
     }
 
     const isMemoryQuery = lower.includes('who am i') || lower.includes('my profile') || lower.includes('my address') || lower.includes('home address') || lower.includes('work address') || lower.includes('my memory') || lower.includes('saved locations') || lower.includes('remember my');
-    const isBasicsQuery = lower.includes('basic') || lower.includes('how does forge work') || lower.includes('how do you work') || lower.includes('what can you do') || lower.includes('features') || lower.includes('tour') || lower.includes('guide') || lower.includes('architecture') || lower.includes('what are you');
+    const isBasicsQuery = lower.includes('basic') || lower.includes('how does clarion work') || lower.includes('how does forge work') || lower.includes('how do you work') || lower.includes('what can you do') || lower.includes('features') || lower.includes('tour') || lower.includes('guide') || lower.includes('architecture') || lower.includes('what are you');
     const isCab = lower.includes('cab') || lower.includes('taxi') || lower.includes('uber') || lower.includes('ola') || lower.includes('ride');
     const isTrain = lower.includes('train') || lower.includes('shatabdi') || lower.includes('vande') || lower.includes('status') || lower.includes('platform');
     const isFlight = lower.includes('flight') || lower.includes('indigo') || lower.includes('air india') || lower.includes('emirates') || lower.includes('airport') || lower.includes('gate') || lower.includes('terminal');
@@ -282,12 +282,12 @@ export class VoiceAgentOrchestrator {
     }
 
     if (isBasicsQuery) {
-      await this.executeSingleAction('forge_basics', { topic: 'overview' });
+      await this.executeSingleAction('clarion_basics', { topic: 'overview' });
       return;
     }
 
     if (isCreatorQuery) {
-      await this.speakResponse("I am Forge P1, an autonomous voice co-pilot built by Tanmay (Adesh Srivastava). I control real-world services like booking rides, checking trains, tracking flights, and managing your schedule.");
+      await this.speakResponse("I am Clarion P1, an autonomous voice co-pilot built by Tanmay (Adesh Srivastava). I control real-world services like booking rides, checking trains, tracking flights, and managing your schedule.");
       return;
     }
 
@@ -371,7 +371,7 @@ export class VoiceAgentOrchestrator {
     } else if (isConcierge) {
       await this.executeSingleAction('smart_concierge', { focus: 'daily_overview' });
     } else {
-      await this.speakResponse(`I am FORGE, built by Tanmay (Adesh Srivastava). You can say: "Tell me the basics", "Give me my daily briefing", or "Book an Uber to Central Station".`);
+      await this.speakResponse(`I am Clarion, built by Tanmay (Adesh Srivastava). You can say: "Tell me the basics", "Give me my daily briefing", or "Book an Uber to Central Station".`);
     }
   }
 
@@ -410,8 +410,8 @@ export class VoiceAgentOrchestrator {
       let speech = '';
       if (toolName === 'user_memory') {
         speech = result.message || `Loaded personalized memory.`;
-      } else if (toolName === 'forge_basics') {
-        speech = `Forge is an executive autonomous voice co-pilot built by Tanmay. I listen in sub-25ms, reason with Gemini, and trigger real-world tools—booking 5-tier Uber rides, checking express trains and flights, syncing calendars, and comparing instant prices across Blinkit.`;
+      } else if (toolName === 'clarion_basics' || toolName === 'forge_basics') {
+        speech = `Clarion is an executive autonomous voice co-pilot built by Tanmay. I listen in sub-25ms, reason with Gemini, and trigger real-world tools—booking 5-tier Uber rides, checking express trains and flights, syncing calendars, and comparing instant prices across Blinkit.`;
       } else if (toolName === 'cab_dispatch') {
         speech = `Searched Uber options from ${result.pickup} to ${result.destination}. UberGo is ${result.fareEstimate} arriving in ${result.etaMinutes} mins. Driver ${result.driver.name} is confirmed with PIN ${result.otp}.`;
       } else if (toolName === 'transit_tracker') {
