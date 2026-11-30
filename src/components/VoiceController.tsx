@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { VoiceState, ThemeMode } from '../types';
-import { Mic, Square, Loader2, Radio, ArrowUp, Send, Keyboard } from 'lucide-react';
+import { Mic, Square, Loader2, Radio, ArrowUp, Keyboard } from 'lucide-react';
 
 interface VoiceControllerProps {
   voiceState: VoiceState;
@@ -25,7 +25,7 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
   agoraConnected,
   onToggleAgora
 }) => {
-  const isPureBlack = theme === 'dark';
+  const isInkNavy = theme === 'dark';
   const isListening = voiceState === 'listening';
   const isSpeaking = voiceState === 'speaking';
   const isThinking = voiceState === 'thinking';
@@ -58,20 +58,17 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
 
   return (
     <div className="flex flex-col items-center text-center space-y-4">
-      
-      {/* State status indicator */}
-      <div className="flex items-center gap-2 text-xs font-semibold text-violet-400">
-        <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
+      <div className="flex items-center gap-2 text-xs font-semibold text-[#FF5A4E]">
+        <span className="w-2 h-2 rounded-full bg-[#FF5A4E] animate-pulse" />
         <span>{getStateText()}</span>
       </div>
 
-      {/* Primary Glowing Mic Button */}
       <div className="relative group my-1">
         <div
           className={`absolute -inset-4 rounded-full blur-2xl transition-all duration-500 ${
             isListening || isSpeaking
-              ? 'bg-violet-600/50 scale-125'
-              : 'bg-violet-600/20 group-hover:bg-violet-600/35'
+              ? 'bg-[#FF5A4E]/45 scale-125'
+              : 'bg-[#FF5A4E]/20 group-hover:bg-[#FF5A4E]/35'
           }`}
         />
 
@@ -79,14 +76,12 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
           onClick={isListening ? onStopListening : onStartListening}
           className={`relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-200 transform active:scale-95 shadow-xl ${
             isListening
-              ? 'bg-violet-500 text-white ring-4 ring-violet-400/40 animate-pulse'
-              : isSpeaking
-                ? 'bg-violet-600 text-white ring-4 ring-violet-300/40'
-                : isThinking || isExecuting
-                  ? 'bg-indigo-600 text-white ring-4 ring-indigo-400/40'
-                  : isPureBlack
-                    ? 'bg-[#121212] text-violet-400 hover:text-white hover:bg-violet-600'
-                    : 'bg-white text-violet-600 hover:bg-violet-600 hover:text-white shadow-md'
+              ? 'bg-[#FF5A4E] text-[#F4F1EA] ring-4 ring-[#FF5A4E]/40 animate-pulse'
+              : isSpeaking || isThinking || isExecuting
+                ? 'bg-[#FF5A4E] text-[#F4F1EA] ring-4 ring-[#FF5A4E]/30'
+                : isInkNavy
+                  ? 'bg-[#192238] text-[#FF5A4E] border border-[#F4F1EA]/15 hover:text-[#F4F1EA] hover:bg-[#FF5A4E]'
+                  : 'bg-white text-[#FF5A4E] border border-[#141B2D]/15 hover:bg-[#FF5A4E] hover:text-[#F4F1EA] shadow-md'
           }`}
         >
           {isListening ? (
@@ -99,18 +94,17 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
         </button>
       </div>
 
-      <p className="text-xs text-neutral-400 font-medium">
+      <p className={`text-xs font-medium ${isInkNavy ? 'text-[#F4F1EA]/60' : 'text-[#141B2D]/60'}`}>
         {isListening ? 'Tap to finish speech' : 'Tap mic to talk, or type below'}
       </p>
 
-      {/* NEW: Text Input Option (For anyone who prefers typing) */}
       <form
         onSubmit={handleSendText}
-        className={`w-full max-w-xl p-1.5 rounded-2xl flex items-center gap-2 transition-all ${
-          isPureBlack ? 'bg-[#121212]' : 'bg-[#f4f4f6]'
+        className={`w-full max-w-xl p-1.5 rounded-2xl border flex items-center gap-2 transition-all ${
+          isInkNavy ? 'bg-[#192238] border-[#F4F1EA]/12' : 'bg-white border-[#141B2D]/12'
         }`}
       >
-        <div className="pl-3 text-neutral-400">
+        <div className={`pl-3 ${isInkNavy ? 'text-[#F4F1EA]/50' : 'text-[#141B2D]/50'}`}>
           <Keyboard className="w-4 h-4" />
         </div>
         <input
@@ -120,7 +114,7 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
           placeholder="Type a command (e.g. Book a cab, check train delay)..."
           disabled={isThinking || isExecuting}
           className={`flex-1 bg-transparent px-2 py-2 text-xs focus:outline-none ${
-            isPureBlack ? 'text-white placeholder:text-neutral-500' : 'text-black placeholder:text-neutral-400'
+            isInkNavy ? 'text-[#F4F1EA] placeholder:text-[#F4F1EA]/40' : 'text-[#141B2D] placeholder:text-[#141B2D]/40'
           }`}
         />
         <button
@@ -128,8 +122,8 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
           disabled={!inputText.trim() || isThinking || isExecuting}
           className={`p-2 rounded-xl transition-all ${
             inputText.trim() && !isThinking && !isExecuting
-              ? 'bg-violet-600 text-white hover:bg-violet-500 shadow-md shadow-violet-600/25'
-              : 'text-neutral-500 cursor-not-allowed'
+              ? 'bg-[#FF5A4E] text-[#F4F1EA] hover:bg-[#FF4436] shadow-md'
+              : 'opacity-40 cursor-not-allowed'
           }`}
           title="Send Command"
         >
@@ -137,15 +131,16 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
         </button>
       </form>
 
-      {/* Live Conversation Stream */}
-      <div className={`w-full max-w-xl p-4 rounded-2xl text-left transition-all ${
-        isPureBlack ? 'bg-[#0e0e0e]' : 'bg-[#f7f7f8]'
+      <div className={`w-full max-w-xl p-4 rounded-2xl border text-left transition-all ${
+        isInkNavy ? 'bg-[#192238] border-[#F4F1EA]/12' : 'bg-white border-[#141B2D]/12'
       }`}>
-        <div className="text-[10px] uppercase tracking-wider font-bold text-neutral-400 mb-2 flex items-center justify-between">
+        <div className={`text-[10px] uppercase tracking-wider font-bold mb-2 flex items-center justify-between ${
+          isInkNavy ? 'text-[#F4F1EA]/55' : 'text-[#141B2D]/55'
+        }`}>
           <span>Interaction Stream</span>
           {agoraConnected && (
-            <span className="text-emerald-500 font-mono text-[9px] flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-emerald-400 font-mono text-[9px] flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Live Voice
             </span>
           )}
@@ -153,8 +148,8 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
 
         {transcript && (
           <div className="mb-2">
-            <span className="text-[11px] font-bold text-violet-400 block">Input</span>
-            <p className={`text-sm italic font-medium ${isPureBlack ? 'text-[#f5f5f5]' : 'text-[#171717]'}`}>
+            <span className="text-[11px] font-bold text-[#FF5A4E] block">Input</span>
+            <p className="text-sm italic font-medium">
               "{transcript}"
             </p>
           </div>
@@ -162,31 +157,31 @@ export const VoiceController: React.FC<VoiceControllerProps> = ({
 
         {assistantSpeech ? (
           <div>
-            <span className="text-[11px] font-bold text-violet-400 block">Forge</span>
-            <p className={`text-sm font-medium ${isPureBlack ? 'text-[#ededed]' : 'text-[#171717]'}`}>
+            <span className="text-[11px] font-bold text-[#FF5A4E] block">Clarion</span>
+            <p className="text-sm font-medium">
               {assistantSpeech}
             </p>
           </div>
         ) : !transcript ? (
-          <p className="text-xs text-neutral-400 italic">
+          <p className={`text-xs italic ${isInkNavy ? 'text-[#F4F1EA]/55' : 'text-[#141B2D]/55'}`}>
             Say or type: "Book a cab to Central Station for the 6 PM train" or tap any quick suggestion.
           </p>
         ) : null}
       </div>
 
-      {/* Voice Channel Toggle */}
       <button
         onClick={onToggleAgora}
-        className={`px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all ${
+        className={`px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 border transition-all ${
           agoraConnected
-            ? isPureBlack ? 'bg-[#1a0a0a] text-red-400 hover:bg-[#2a1010]' : 'bg-red-50 text-red-700 hover:bg-red-100'
-            : isPureBlack ? 'bg-[#140e24] text-violet-300 hover:bg-[#1f1538]' : 'bg-violet-50 text-violet-700 hover:bg-violet-100'
+            ? 'bg-[#FF5A4E]/15 border-[#FF5A4E]/40 text-[#FF5A4E]'
+            : isInkNavy
+            ? 'bg-[#192238] border-[#F4F1EA]/12 text-[#F4F1EA] hover:border-[#FF5A4E]/50'
+            : 'bg-white border-[#141B2D]/12 text-[#141B2D] hover:border-[#FF5A4E]/50'
         }`}
       >
-        <Radio className={`w-3.5 h-3.5 ${agoraConnected ? 'animate-pulse text-red-500' : 'text-violet-400'}`} />
+        <Radio className={`w-3.5 h-3.5 ${agoraConnected ? 'animate-pulse text-[#FF5A4E]' : 'text-[#FF5A4E]'}`} />
         <span>{agoraConnected ? 'Leave Voice Channel' : 'Join Voice Channel'}</span>
       </button>
-
     </div>
   );
 };
