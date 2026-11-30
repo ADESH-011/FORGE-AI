@@ -140,7 +140,7 @@ export interface PriceLookupResult {
   }>;
 }
 
-export interface ForgeBasicsResult {
+export interface ClarionBasicsResult {
   title: string;
   creator: string;
   tagline: string;
@@ -161,6 +161,8 @@ export interface ForgeBasicsResult {
     p2: string;
   };
 }
+
+export type ForgeBasicsResult = ClarionBasicsResult;
 
 export interface UserProfile {
   name: string;
@@ -292,7 +294,7 @@ export interface SmartConciergeResult {
 
 export interface ConversationMessage {
   id: string;
-  sender: 'user' | 'forge';
+  sender: 'user' | 'clarion' | 'forge';
   text: string;
   time: string;
   model?: 'p1' | 'p2';
