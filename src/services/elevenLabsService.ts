@@ -8,15 +8,15 @@ export class ElevenLabsService {
   private isCommunityVoiceBlocked: boolean = false;
 
   constructor() {
-    this.apiKey = (typeof window !== 'undefined' && localStorage.getItem('forge_elevenlabs_key')) || DEFAULT_ELEVENLABS_KEY;
-    this.voiceId = (typeof window !== 'undefined' && localStorage.getItem('forge_elevenlabs_voice_id')) || DEFAULT_ELEVENLABS_VOICE_ID;
+    this.apiKey = (typeof window !== 'undefined' && (localStorage.getItem('clarion_elevenlabs_key') || localStorage.getItem('forge_elevenlabs_key'))) || DEFAULT_ELEVENLABS_KEY;
+    this.voiceId = (typeof window !== 'undefined' && (localStorage.getItem('clarion_elevenlabs_voice_id') || localStorage.getItem('forge_elevenlabs_voice_id'))) || DEFAULT_ELEVENLABS_VOICE_ID;
   }
 
   public setApiKey(key: string) {
     this.apiKey = key.trim();
     this.isCommunityVoiceBlocked = false; // Reset to allow re-testing
     if (typeof window !== 'undefined') {
-      localStorage.setItem('forge_elevenlabs_key', this.apiKey);
+      localStorage.setItem('clarion_elevenlabs_key', this.apiKey);
     }
   }
 
@@ -28,7 +28,7 @@ export class ElevenLabsService {
     this.voiceId = id.trim() || DEFAULT_ELEVENLABS_VOICE_ID;
     this.isCommunityVoiceBlocked = false; // Reset when voice changed
     if (typeof window !== 'undefined') {
-      localStorage.setItem('forge_elevenlabs_voice_id', this.voiceId);
+      localStorage.setItem('clarion_elevenlabs_voice_id', this.voiceId);
     }
   }
 
