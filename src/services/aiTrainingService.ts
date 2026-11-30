@@ -1,7 +1,7 @@
 import { FewShotExample, FewShotDataset, PromptTuningPreset, ModelEvaluationMetrics, CognitiveStep, ReasoningTrace, IntentConfidenceScore } from '../types';
 
 /**
- * AI Training & Fine-Tuning Service for FORGE AI
+ * AI Training & Fine-Tuning Service for CLARION AI
  * Manages golden few-shot training datasets, cognitive trace synthesis,
  * phonetic voice normalization, and model evaluation metrics.
  */
@@ -175,10 +175,10 @@ export const GOLDEN_FEW_SHOT_DATASET: FewShotExample[] = [
   // 12. Architecture & Creator Knowledge
   {
     id: 'fs-creator-01',
-    userPrompt: 'Who created you and how does Forge work?',
-    expectedTool: 'forge_basics',
+    userPrompt: 'Who created you and how does Clarion work?',
+    expectedTool: 'clarion_basics',
     expectedArgs: { topic: 'overview' },
-    naturalResponse: 'I am Forge P1, built by Tanmay (Adesh Srivastava). I feature a sub-25ms voice loop connected to real-world MCP tools.',
+    naturalResponse: 'I am Clarion P1, built by Tanmay (Adesh Srivastava). I feature a sub-25ms voice loop connected to real-world MCP tools.',
     tags: ['creator', 'basics', 'architecture'],
     difficulty: 'direct'
   }
@@ -221,7 +221,7 @@ export class AITrainingService {
   public updatePreset(preset: Partial<PromptTuningPreset>): PromptTuningPreset {
     this.currentPreset = { ...this.currentPreset, ...preset };
     if (typeof window !== 'undefined') {
-      localStorage.setItem('forge_ai_preset', JSON.stringify(this.currentPreset));
+      localStorage.setItem('clarion_ai_preset', JSON.stringify(this.currentPreset));
     }
     return this.currentPreset;
   }
@@ -445,9 +445,9 @@ export class AITrainingService {
     this.feedbackRecords.push(feedbackItem);
     if (typeof window !== 'undefined') {
       try {
-        const stored = JSON.parse(localStorage.getItem('forge_alignment_feedback') || '[]');
+        const stored = JSON.parse(localStorage.getItem('clarion_alignment_feedback') || localStorage.getItem('forge_alignment_feedback') || '[]');
         stored.push(feedbackItem);
-        localStorage.setItem('forge_alignment_feedback', JSON.stringify(stored.slice(-50)));
+        localStorage.setItem('clarion_alignment_feedback', JSON.stringify(stored.slice(-50)));
       } catch (e) {}
     }
     return feedbackItem;
@@ -460,7 +460,7 @@ export class AITrainingService {
     let records = this.feedbackRecords;
     if (typeof window !== 'undefined') {
       try {
-        records = JSON.parse(localStorage.getItem('forge_alignment_feedback') || '[]');
+        records = JSON.parse(localStorage.getItem('clarion_alignment_feedback') || localStorage.getItem('forge_alignment_feedback') || '[]');
       } catch (e) {}
     }
     const positive = records.filter(r => r.feedback === 'positive').length;
