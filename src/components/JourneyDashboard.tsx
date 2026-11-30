@@ -40,12 +40,12 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
       
       {/* 1. Journey Header & Route Context (Clean, human-crafted typography) */}
       <div className={`p-5 rounded-3xl transition-all ${
-        isPureBlack ? 'bg-[#0a0a0a]' : 'bg-[#f8f8fa]'
+        isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white'
       }`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-violet-400 bg-violet-500/10 px-2.5 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A4E] bg-[#FF5A4E]/10 px-2.5 py-0.5 rounded-full">
                 Active Itinerary • {data.tripId}
               </span>
               <span className="text-xs text-neutral-400">• {data.weather.condition}</span>
@@ -59,8 +59,8 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-600/15 text-violet-300 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5A4E]/15 text-[#FF5A4E] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A4E] animate-pulse" />
               <span>Buffer: 22m Safe Lead</span>
             </span>
           </div>
@@ -69,7 +69,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
 
       {/* 2. Seamless Section Tabs (Borderless, tactile pill switcher) */}
       <div className={`flex items-center gap-1 p-1 rounded-2xl overflow-x-auto scrollbar-none ${
-        isPureBlack ? 'bg-[#0a0a0a]' : 'bg-[#f4f4f6]'
+        isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-[#FAF8F3]'
       }`}>
         {[
           { id: 'commute', label: 'Cab Logistics', icon: Car },
@@ -86,7 +86,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 isActive
-                  ? 'bg-violet-600 text-white shadow-sm'
+                  ? 'bg-[#FF5A4E] text-white shadow-sm'
                   : isPureBlack
                     ? 'text-neutral-400 hover:text-white'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -104,7 +104,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
       {/* TAB 1: CAB LOGISTICS */}
       {activeTab === 'commute' && (
         <div className={`p-6 rounded-3xl space-y-5 transition-all ${
-          isPureBlack ? 'bg-[#0a0a0a]' : 'bg-[#f8f8fa]'
+          isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white'
         }`}>
           {/* Driver & Vehicle Header */}
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -122,14 +122,14 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
                   <span className="text-[11px] text-neutral-400">({data.cab.driver.totalTrips.toLocaleString()} trips • {data.cab.driver.joinedYears}y Premier)</span>
                 </div>
                 <p className="text-xs text-neutral-300 font-medium mt-0.5">
-                  {data.cab.driver.carName} • <span className="font-mono text-violet-400 font-bold">{data.cab.driver.licensePlate}</span> ({data.cab.driver.color})
+                  {data.cab.driver.carName} • <span className="font-mono text-[#FF5A4E] font-bold">{data.cab.driver.licensePlate}</span> ({data.cab.driver.color})
                 </p>
               </div>
             </div>
 
             <div className="text-right">
               <span className="text-[10px] uppercase font-bold text-neutral-400 block">Ride Start PIN</span>
-              <span className="font-mono text-xl font-extrabold text-violet-400 tracking-wider">
+              <span className="font-mono text-xl font-extrabold text-[#FF5A4E] tracking-wider">
                 {data.cab.otp}
               </span>
             </div>
@@ -137,12 +137,12 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
 
           {/* Real-time Driver Message Alert */}
           <div className={`p-3.5 rounded-2xl flex items-start gap-3 text-xs ${
-            isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'
+            isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'
           }`}>
-            <MessageSquare className="w-4 h-4 text-violet-400 mt-0.5 flex-shrink-0" />
+            <MessageSquare className="w-4 h-4 text-[#FF5A4E] mt-0.5 flex-shrink-0" />
             <div className="flex-1">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[11px] text-violet-300">Driver Transmission</span>
+                <span className="font-bold text-[11px] text-[#FF5A4E]">Driver Transmission</span>
                 <span className="text-[10px] text-neutral-400">{data.cab.driverMessageTime}</span>
               </div>
               <p className="text-neutral-300 mt-0.5 italic">"{data.cab.driverLastMessage}"</p>
@@ -155,11 +155,11 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
           }`}>
             <svg className="w-full h-full opacity-65" viewBox="0 0 400 110" preserveAspectRatio="none">
               <path d="M 10 90 Q 120 20, 240 70 T 390 35" fill="none" stroke={isPureBlack ? '#1e1e1e' : '#cbd5e1'} strokeWidth="12" />
-              <path d="M 10 90 Q 120 20, 240 70 T 390 35" fill="none" stroke="#8b5cf6" strokeWidth="3" strokeDasharray="6,4" />
+              <path d="M 10 90 Q 120 20, 240 70 T 390 35" fill="none" stroke="#FF5A4E" strokeWidth="3" strokeDasharray="6,4" />
             </svg>
 
             {/* Live GPS Marker */}
-            <div className="absolute top-[48px] left-[58%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 bg-violet-600 text-white text-[11px] px-3 py-1.5 rounded-full font-bold shadow-xl">
+            <div className="absolute top-[48px] left-[58%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 bg-[#FF5A4E] text-white text-[11px] px-3 py-1.5 rounded-full font-bold shadow-xl">
               <Car className="w-3.5 h-3.5 animate-pulse" />
               <span>{data.cab.distanceMeters}m away • ETA {data.cab.etaMinutes} mins (38 km/h)</span>
             </div>
@@ -173,7 +173,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
 
           {/* Pickup Landmark & Live Fare Breakdown */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className={`p-4 rounded-2xl space-y-1.5 ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}>
+            <div className={`p-4 rounded-2xl space-y-1.5 ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}>
               <div className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider">Pickup Protocol</div>
               <div className="font-bold text-neutral-200">{data.cab.pickupLandmark}</div>
               <p className="text-[11px] text-neutral-400">
@@ -181,10 +181,10 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
               </p>
             </div>
 
-            <div className={`p-4 rounded-2xl space-y-1.5 ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}>
+            <div className={`p-4 rounded-2xl space-y-1.5 ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}>
               <div className="flex items-center justify-between text-[10px] text-neutral-400 font-bold uppercase tracking-wider">
                 <span>Fare Audit</span>
-                <span className="text-violet-400 font-bold">₹{data.cab.fare.total}.00 Confirmed</span>
+                <span className="text-[#FF5A4E] font-bold">₹{data.cab.fare.total}.00 Confirmed</span>
               </div>
               <div className="text-[11px] text-neutral-300 space-y-0.5">
                 <div className="flex justify-between">
@@ -211,13 +211,13 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
       {/* TAB 2: RAIL TELEMETRY & BOARDING */}
       {activeTab === 'rail' && (
         <div className={`p-6 rounded-3xl space-y-5 transition-all ${
-          isPureBlack ? 'bg-[#0a0a0a]' : 'bg-[#f8f8fa]'
+          isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white'
         }`}>
           {/* Train Identity & Class */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-bold text-[#FF5A4E] bg-[#FF5A4E]/10 px-2 py-0.5 rounded">
                   Train #{data.train.trainNumber}
                 </span>
                 <h3 className="font-bold text-base">{data.train.name}</h3>
@@ -232,7 +232,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
 
             <div className="text-right">
               <span className="text-[10px] uppercase font-bold text-neutral-400 block">Seat Reservation</span>
-              <span className="font-mono text-base font-extrabold text-violet-400">
+              <span className="font-mono text-base font-extrabold text-[#FF5A4E]">
                 Coach {data.train.coach} • Seat {data.train.seat}
               </span>
               <div className="text-[10px] text-neutral-400">{data.train.berthType}</div>
@@ -241,10 +241,10 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
 
           {/* Boarding Access & Escalator Guidance */}
           <div className={`p-4 rounded-2xl flex items-center justify-between gap-3 text-xs ${
-            isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'
+            isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'
           }`}>
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-xl bg-[#FF5A4E]/15 text-[#FF5A4E] flex items-center justify-center font-bold">
                 <Navigation className="w-5 h-5" />
               </div>
               <div>
@@ -256,7 +256,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
               </div>
             </div>
 
-            <span className="text-[11px] font-bold text-violet-400 whitespace-nowrap hidden sm:inline">
+            <span className="text-[11px] font-bold text-[#FF5A4E] whitespace-nowrap hidden sm:inline">
               Meal: {data.train.mealPreference}
             </span>
           </div>
@@ -270,10 +270,10 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
               {data.train.stops.map((st, i) => (
                 <div
                   key={i}
-                  className={`p-3 rounded-2xl ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}
+                  className={`p-3 rounded-2xl ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-violet-400">{st.code}</span>
+                    <span className="font-bold text-[#FF5A4E]">{st.code}</span>
                     <span className="text-[10px] text-neutral-400">{st.haltMinutes > 0 ? `${st.haltMinutes}m halt` : 'Terminal'}</span>
                   </div>
                   <div className="font-semibold text-neutral-200 mt-1">{st.station}</div>
@@ -290,7 +290,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
       {/* TAB 3: DAY SCHEDULE & BUFFER ENGINE */}
       {activeTab === 'agenda' && (
         <div className={`p-6 rounded-3xl space-y-4 transition-all ${
-          isPureBlack ? 'bg-[#0a0a0a]' : 'bg-[#f8f8fa]'
+          isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white'
         }`}>
           <div className="flex items-center justify-between pb-2">
             <div>
@@ -299,7 +299,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
                 Automated schedule conflict audit verified with 20 min safe travel buffers
               </p>
             </div>
-            <span className="text-xs font-bold text-violet-400">
+            <span className="text-xs font-bold text-[#FF5A4E]">
               6 Context Events
             </span>
           </div>
@@ -313,12 +313,12 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
                   key={item.id}
                   className={`p-3.5 rounded-2xl flex items-start justify-between text-xs transition-colors ${
                     isCurrent
-                      ? isPureBlack ? 'bg-violet-950/25 border-l-2 border-violet-500' : 'bg-violet-50 border-l-2 border-violet-500'
-                      : isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'
+                      ? isPureBlack ? 'bg-[#FF5A4E]/15 border-l-2 border-[#FF5A4E]' : 'bg-[#FF5A4E]/10 border-l-2 border-[#FF5A4E]'
+                      : isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="font-mono text-xs font-bold text-violet-400 w-24 pt-0.5">
+                    <div className="font-mono text-xs font-bold text-[#FF5A4E] w-24 pt-0.5">
                       {item.time}
                     </div>
                     <div>
@@ -327,7 +327,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
                           {item.title}
                         </span>
                         {isCurrent && (
-                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-violet-600 text-white animate-pulse">
+                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FF5A4E] text-white animate-pulse">
                             ACTIVE NOW
                           </span>
                         )}
@@ -356,7 +356,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
       {/* TAB 4: LOCAL PROCUREMENT */}
       {activeTab === 'market' && (
         <div className={`p-6 rounded-3xl space-y-4 transition-all ${
-          isPureBlack ? 'bg-[#0a0a0a]' : 'bg-[#f8f8fa]'
+          isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white'
         }`}>
           <div className="flex items-center justify-between pb-2">
             <div>
@@ -365,18 +365,18 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
                 Live dispatch telemetry via Model Context Protocol `local_pricing`
               </p>
             </div>
-            <span className="text-xs text-violet-400 font-bold">Fast Dispatch</span>
+            <span className="text-xs text-[#FF5A4E] font-bold">Fast Dispatch</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {data.procurement.map((p) => (
               <div
                 key={p.id}
-                className={`p-4 rounded-2xl space-y-2 ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}
+                className={`p-4 rounded-2xl space-y-2 ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}
               >
                 <div className="font-bold text-xs text-neutral-100">{p.item}</div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-lg font-black text-violet-400">{p.price}</span>
+                  <span className="text-lg font-black text-[#FF5A4E]">{p.price}</span>
                   <span className="text-xs text-neutral-400 line-through">{p.mrp}</span>
                 </div>
                 <div className="text-[10px] text-emerald-400 font-bold">{p.savings}</div>
@@ -384,7 +384,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
                   {p.hub} • <span className="font-semibold text-neutral-300">ETA {p.etaMinutes}m</span>
                 </div>
                 {p.rider && (
-                  <div className="text-[10px] text-neutral-400 italic pt-1 border-t border-neutral-800">
+                  <div className="text-[10px] text-neutral-400 italic pt-1 border-t border-[#F4F1EA]/12">
                     Rider: {p.rider}
                   </div>
                 )}
@@ -397,7 +397,7 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
       {/* TAB 5: AUDIO ENGINE & TELEMETRY */}
       {activeTab === 'audio' && (
         <div className={`p-6 rounded-3xl space-y-4 transition-all ${
-          isPureBlack ? 'bg-[#0a0a0a]' : 'bg-[#f8f8fa]'
+          isPureBlack ? 'bg-[#192238] border border-[#F4F1EA]/12' : 'bg-white'
         }`}>
           <div className="flex items-center justify-between pb-2">
             <div>
@@ -410,32 +410,32 @@ export const JourneyDashboard: React.FC<JourneyDashboardProps> = ({ theme }) => 
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}>
+            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}>
               <div className="text-[10px] text-neutral-400 uppercase font-bold">Round Trip (RTT)</div>
-              <div className="text-xl font-extrabold text-violet-400 mt-1">{data.audioTelemetry.rttMs} ms</div>
+              <div className="text-xl font-extrabold text-[#FF5A4E] mt-1">{data.audioTelemetry.rttMs} ms</div>
               <div className="text-[10px] text-neutral-400 mt-0.5">Jitter: {data.audioTelemetry.jitterMs}ms</div>
             </div>
 
-            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}>
+            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}>
               <div className="text-[10px] text-neutral-400 uppercase font-bold">Acoustic Echo (AEC)</div>
               <div className="text-base font-extrabold text-neutral-200 mt-1">AEC3 Active</div>
               <div className="text-[10px] text-neutral-400 mt-0.5">Hardware double-talk</div>
             </div>
 
-            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}>
+            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}>
               <div className="text-[10px] text-neutral-400 uppercase font-bold">Noise Suppression</div>
               <div className="text-xl font-extrabold text-emerald-400 mt-1">-{data.audioTelemetry.ansReductionDb} dB</div>
               <div className="text-[10px] text-neutral-400 mt-0.5">Dual-mic beamforming</div>
             </div>
 
-            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}>
+            <div className={`p-3.5 rounded-2xl ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}>
               <div className="text-[10px] text-neutral-400 uppercase font-bold">E2E Turnaround</div>
-              <div className="text-xl font-extrabold text-violet-400 mt-1">{data.audioTelemetry.turnaroundTotalMs} ms</div>
+              <div className="text-xl font-extrabold text-[#FF5A4E] mt-1">{data.audioTelemetry.turnaroundTotalMs} ms</div>
               <div className="text-[10px] text-neutral-400 mt-0.5">Sub-second voice action</div>
             </div>
           </div>
 
-          <div className={`p-3.5 rounded-2xl text-[11px] text-neutral-400 font-mono ${isPureBlack ? 'bg-[#121212]' : 'bg-[#ededf0]'}`}>
+          <div className={`p-3.5 rounded-2xl text-[11px] text-neutral-400 font-mono ${isPureBlack ? 'bg-[#141B2D]' : 'bg-[#FAF8F3]'}`}>
             Channel: {data.audioTelemetry.channel} • Session: {data.audioTelemetry.sessionId} • Codec: {data.audioTelemetry.codec} • Bitrate: {data.audioTelemetry.bitrate}
           </div>
         </div>
