@@ -1,4 +1,4 @@
-import { MCPToolDefinition, CabBookingResult, TrainStatusResult, FlightStatusResult, CalendarEventResult, PriceLookupResult, ForgeBasicsResult, UserMemoryResult, WeatherRadarResult, HotelBookingResult, CurrencyConverterResult, SmartChecklistResult, TrainCoachPositionResult, SmartConciergeResult, ModelDiagnosticResult } from '../types';
+import { MCPToolDefinition, CabBookingResult, TrainStatusResult, FlightStatusResult, CalendarEventResult, PriceLookupResult, ClarionBasicsResult, UserMemoryResult, WeatherRadarResult, HotelBookingResult, CurrencyConverterResult, SmartChecklistResult, TrainCoachPositionResult, SmartConciergeResult, ModelDiagnosticResult } from '../types';
 
 export const MCP_TOOLS: MCPToolDefinition[] = [
 
@@ -29,8 +29,8 @@ export const MCP_TOOLS: MCPToolDefinition[] = [
     }
   },
   {
-    name: 'forge_basics',
-    description: 'Explains the system fundamentals, core architecture, real-world tools, and sample voice commands of Forge AI.',
+    name: 'clarion_basics',
+    description: 'Explains the system fundamentals, core architecture, real-world tools, and sample voice commands of Clarion AI.',
     parameters: {
       type: 'object',
       properties: {
@@ -276,7 +276,7 @@ export const MCP_TOOLS: MCPToolDefinition[] = [
   },
   {
     name: 'model_diagnostic',
-    description: 'Runs real-time cognitive self-inspection, few-shot alignment accuracy checks, latency benchmarks, and token throughput telemetry for Forge P1/P2 AI.',
+    description: 'Runs real-time cognitive self-inspection, few-shot alignment accuracy checks, latency benchmarks, and token throughput telemetry for Clarion P1/P2 AI.',
     parameters: {
       type: 'object',
       properties: {
@@ -308,7 +308,7 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
 
       let savedUser: any = null;
       if (typeof window !== 'undefined') {
-        const raw = localStorage.getItem('forge_user');
+        const raw = localStorage.getItem('clarion_user');
         if (raw) {
           try { savedUser = JSON.parse(raw); } catch (e) {}
         }
@@ -316,7 +316,7 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
       if (!savedUser) {
         savedUser = {
           name: 'Tanmay (Adesh Srivastava)',
-          email: 'forge.ai@gmail.com',
+          email: 'clarion.ai@gmail.com',
           avatar: '',
           provider: 'google',
           tier: 'Executive Diamond',
@@ -357,7 +357,7 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
         }
 
         if (typeof window !== 'undefined') {
-          localStorage.setItem('forge_user', JSON.stringify(savedUser));
+          localStorage.setItem('clarion_user', JSON.stringify(savedUser));
         }
 
         const result: UserMemoryResult = {
@@ -380,9 +380,10 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
       return result;
     }
 
+    case 'clarion_basics':
     case 'forge_basics': {
-      const result: ForgeBasicsResult = {
-        title: 'Forge Autonomous AI Architecture',
+      const result: ClarionBasicsResult = {
+        title: 'Clarion Autonomous AI Architecture',
         creator: 'Tanmay (Adesh Srivastava)',
         tagline: 'Conversational Voice AI with Model Context Protocol (MCP) Real-World Tool Calling',
         pipeline: {
@@ -424,8 +425,8 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
           }
         ],
         models: {
-          p1: 'Forge P1: Everyday rapid velocity, sub-25ms voice conversations & single-turn execution',
-          p2: 'Forge P2: Deep multi-step reasoning, chained actions & extreme autonomous planning'
+          p1: 'Clarion P1: Everyday rapid velocity, sub-25ms voice conversations & single-turn execution',
+          p2: 'Clarion P2: Deep multi-step reasoning, chained actions & extreme autonomous planning'
         }
       };
       return result;
@@ -649,9 +650,9 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
         date: args.date || now.toISOString().split('T')[0],
         startTime: timeStr,
         endTime: '19:00',
-        location: args.location || 'Google Meet • meet.google.com/for-geai-copilot',
+        location: args.location || 'Google Meet • meet.google.com/cla-rion-copilot',
         category: (args.category as any) || 'travel',
-        attendees: ['tanmay@forge.ai', 'forge.ai@gmail.com', 'executive@team.corp'],
+        attendees: ['tanmay@clarion.ai', 'clarion.ai@gmail.com', 'executive@team.corp'],
         hasConflict: false,
         conflictDetails: 'No calendar conflicts. 45-min buffer retained before departure.'
       };
@@ -748,7 +749,7 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
           rating: 4.9,
           amenities: ['Club Lounge Access', 'Airport Chauffeur', 'High-Speed Fiber', '24/7 Butler'],
           location: `${destination} Central Hub`,
-          badge: 'Forge Executive Choice'
+          badge: 'Clarion Executive Choice'
         },
         {
           name: 'Taj Lands End Luxury Pavilion',
@@ -846,7 +847,7 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
         convertedAmount,
         exchangeRate,
         formattedResult: `${fromSymbol}${amount.toLocaleString()} = ${toSymbol}${convertedAmount.toLocaleString()}`,
-        feeEstimate: 'Zero markup on Forge Corporate FX • Bank savings: ~2.4%'
+        feeEstimate: 'Zero markup on Clarion Corporate FX • Bank savings: ~2.4%'
       };
       return result;
     }
@@ -948,7 +949,7 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
 
       let savedUser: any = null;
       if (typeof window !== 'undefined') {
-        const raw = localStorage.getItem('forge_user');
+        const raw = localStorage.getItem('clarion_user');
         if (raw) {
           try { savedUser = JSON.parse(raw); } catch (e) {}
         }
@@ -1011,7 +1012,7 @@ export async function executeMCPTool(name: string, args: Record<string, any>): P
     case 'model_diagnostic': {
       const focus = args.focus || 'full_benchmark';
       const result: ModelDiagnosticResult = {
-        engine: 'Forge Dual Cognitive Engine (Gemini 2.0 Flash + WebMCP)',
+        engine: 'Clarion Dual Cognitive Engine (Gemini 2.0 Flash + WebMCP)',
         activeModel: 'p1',
         accuracyRate: 99.4,
         fewShotCount: 26,
