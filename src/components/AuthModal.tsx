@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ThemeMode, UserProfile } from '../types';
 export type { UserProfile };
-import { X, Sparkles, Check, Shield } from 'lucide-react';
-import { ForgeIcon } from './ForgeIcon';
+import { X } from 'lucide-react';
+import { ClarionIcon } from './ClarionIcon';
 import { Avatar } from './Avatar';
 
 interface AuthModalProps {
@@ -22,10 +22,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onLogout,
   theme
 }) => {
-  const isPureBlack = theme === 'dark';
+  const isInkNavy = theme === 'dark';
   const [customName, setCustomName] = useState('');
-  const [customHome, setCustomHome] = useState('');
-  const [customWork, setCustomWork] = useState('');
+  const [customHome] = useState('');
+  const [customWork] = useState('');
 
   if (!isOpen) return null;
 
@@ -48,7 +48,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleGoogleLogin = () => {
     onLogin({
       name: 'Tanmay (Adesh Srivastava)',
-      email: 'forge.ai@gmail.com',
+      email: 'clarion.ai@gmail.com',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
       provider: 'google',
       tier: 'Executive Diamond',
@@ -66,7 +66,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     const name = customName.trim() || 'Tanmay (Adesh Srivastava)';
     onLogin({
       name,
-      email: `${name.toLowerCase().replace(/[^a-z0-9]/g, '.')}@forge.ai`,
+      email: `${name.toLowerCase().replace(/[^a-z0-9]/g, '.')}@clarion.ai`,
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
       provider: 'guest',
       tier: 'Executive Pilot',
@@ -80,23 +80,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className={`w-full max-w-sm rounded-3xl p-6 shadow-2xl transition-all ${
-        isPureBlack ? 'bg-[#0e0e0e] text-[#ededed]' : 'bg-white text-[#111111]'
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E1321]/80 backdrop-blur-md animate-in fade-in duration-200">
+      <div className={`w-full max-w-sm rounded-3xl p-6 border shadow-2xl transition-all ${
+        isInkNavy
+          ? 'bg-[#192238] border-[#F4F1EA]/15 text-[#F4F1EA]'
+          : 'bg-[#F4F1EA] border-[#141B2D]/15 text-[#141B2D]'
       }`}>
-        
+
         {/* Header */}
         <div className="flex items-center justify-between pb-4">
           <div className="flex items-center gap-2.5">
-            <ForgeIcon size={26} className="w-6 h-6" />
+            <ClarionIcon size={26} className="w-6 h-6" />
             <h3 className="font-bold text-base">
-              {currentUser ? 'Your Profile' : 'Sign in to FORGE'}
+              {currentUser ? 'Your Profile' : 'Sign in to Clarion'}
             </h3>
           </div>
           <button
             onClick={onClose}
             className={`p-1.5 rounded-full transition-colors ${
-              isPureBlack ? 'text-neutral-400 hover:text-white' : 'text-neutral-500 hover:text-neutral-900'
+              isInkNavy ? 'text-[#F4F1EA]/60 hover:text-[#F4F1EA]' : 'text-[#141B2D]/60 hover:text-[#141B2D]'
             }`}
           >
             <X className="w-4 h-4" />
@@ -104,43 +106,41 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {currentUser ? (
-          /* Logged In View */
           <div className="space-y-4 pt-2">
-            <div className={`p-4 rounded-2xl flex items-center gap-3.5 ${
-              isPureBlack ? 'bg-[#141414]' : 'bg-[#f4f4f6]'
+            <div className={`p-4 rounded-2xl border flex items-center gap-3.5 ${
+              isInkNavy ? 'bg-[#141B2D] border-[#F4F1EA]/10' : 'bg-white border-[#141B2D]/10'
             }`}>
               <Avatar name={currentUser.name} size="lg" />
               <div className="flex-1">
                 <div className="flex items-center gap-1.5">
                   <h4 className="font-bold text-sm">{currentUser.name}</h4>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-violet-500/15 text-violet-400">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#FF5A4E]/15 text-[#FF5A4E]">
                     {currentUser.tier}
                   </span>
                 </div>
-                <p className="text-xs text-neutral-400">{currentUser.email}</p>
-                <span className="text-[10px] text-neutral-500 capitalize">Via {currentUser.provider} ID</span>
+                <p className={`text-xs ${isInkNavy ? 'text-[#F4F1EA]/65' : 'text-[#141B2D]/65'}`}>{currentUser.email}</p>
+                <span className={`text-[10px] capitalize ${isInkNavy ? 'text-[#F4F1EA]/45' : 'text-[#141B2D]/50'}`}>Via {currentUser.provider} ID</span>
               </div>
             </div>
 
             <div className="pt-2 flex gap-2">
               <button
                 onClick={() => { onLogout(); onClose(); }}
-                className="flex-1 py-2.5 rounded-2xl text-xs font-semibold text-red-400 hover:bg-red-500/10 transition-colors"
+                className="flex-1 py-2.5 rounded-2xl text-xs font-semibold text-[#FF5A4E] hover:bg-[#FF5A4E]/10 transition-colors"
               >
                 Sign Out
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 py-2.5 rounded-2xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition-colors shadow-md shadow-violet-600/25"
+                className="flex-1 py-2.5 rounded-2xl text-xs font-semibold bg-[#FF5A4E] hover:bg-[#FF4436] text-[#F4F1EA] transition-colors shadow-coral-cta"
               >
                 Done
               </button>
             </div>
           </div>
         ) : (
-          /* Sign In Options */
           <div className="space-y-3 pt-2">
-            <p className="text-xs text-neutral-400">
+            <p className={`text-xs ${isInkNavy ? 'text-[#F4F1EA]/65' : 'text-[#141B2D]/70'}`}>
               Sign in with your Apple or Google ID to personalize travel preferences, sync your calendar, and unlock voice shortcuts.
             </p>
 
@@ -148,9 +148,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               onClick={handleAppleLogin}
               className={`w-full py-3 px-4 rounded-2xl font-semibold text-xs flex items-center justify-center gap-2.5 transition-all transform active:scale-98 ${
-                isPureBlack
-                  ? 'bg-white hover:bg-neutral-100 text-black shadow-md'
-                  : 'bg-black hover:bg-neutral-800 text-white shadow-md'
+                isInkNavy
+                  ? 'bg-[#F4F1EA] hover:bg-white text-[#141B2D] shadow-md'
+                  : 'bg-[#141B2D] hover:bg-[#1D2740] text-[#F4F1EA] shadow-md'
               }`}
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 170 170">
@@ -162,10 +162,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* Google Sign-In Button */}
             <button
               onClick={handleGoogleLogin}
-              className={`w-full py-3 px-4 rounded-2xl font-semibold text-xs flex items-center justify-center gap-2.5 transition-all transform active:scale-98 ${
-                isPureBlack
-                  ? 'bg-[#181818] hover:bg-[#222222] text-white'
-                  : 'bg-[#f4f4f6] hover:bg-[#eaeaec] text-black'
+              className={`w-full py-3 px-4 rounded-2xl font-semibold text-xs border flex items-center justify-center gap-2.5 transition-all transform active:scale-98 ${
+                isInkNavy
+                  ? 'bg-[#141B2D] hover:bg-[#1D2740] border-[#F4F1EA]/12 text-[#F4F1EA]'
+                  : 'bg-white hover:bg-[#FAF8F3] border-[#141B2D]/12 text-[#141B2D]'
               }`}
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -179,20 +179,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             {/* Quick Guest Name Input */}
             <div className="pt-2">
-              <div className="text-[10px] uppercase font-bold text-neutral-500 mb-1.5">Or enter your name</div>
+              <div className={`text-[10px] uppercase font-bold mb-1.5 ${isInkNavy ? 'text-[#F4F1EA]/50' : 'text-[#141B2D]/50'}`}>
+                Or enter your name
+              </div>
               <form onSubmit={handleCustomLogin} className="flex gap-2">
                 <input
                   type="text"
                   placeholder="e.g. Tanmay"
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
-                  className={`flex-1 px-3 py-2 text-xs rounded-xl focus:outline-none focus:ring-1 focus:ring-violet-500 ${
-                    isPureBlack ? 'bg-[#181818] text-white placeholder:text-neutral-600' : 'bg-[#f4f4f6] text-black placeholder:text-neutral-400'
+                  className={`flex-1 px-3 py-2 text-xs rounded-xl border focus:outline-none focus:ring-1 focus:ring-[#FF5A4E] ${
+                    isInkNavy
+                      ? 'bg-[#141B2D] border-[#F4F1EA]/12 text-[#F4F1EA] placeholder:text-[#F4F1EA]/35'
+                      : 'bg-white border-[#141B2D]/15 text-[#141B2D] placeholder:text-[#141B2D]/35'
                   }`}
                 />
                 <button
                   type="submit"
-                  className="px-3 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white"
+                  className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FF5A4E] hover:bg-[#FF4436] text-[#F4F1EA]"
                 >
                   Enter
                 </button>
