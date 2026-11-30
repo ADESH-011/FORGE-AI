@@ -4,7 +4,7 @@ import { trimContextWindow } from "../src/utils/cognitive/contextWindow.ts";
 
 test("trimContextWindow preserves system turn and newest dialog messages", () => {
   const turns = [
-    { role: "system", content: "You are Forge AI." },
+    { role: "system", content: "You are Clarion AI." },
     { role: "user", content: "Old question word ".repeat(30) },
     { role: "user", content: "Recent question" },
   ];
