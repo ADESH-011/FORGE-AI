@@ -7,7 +7,7 @@ import { redactPii } from "../src/utils/security/piiRedactor.ts";
 import { LatencyHistogram } from "../src/utils/telemetry/latencyHistogram.ts";
 import { buildDiagnosticsSnapshot } from "../src/utils/copilotDiagnostics.ts";
 
-test("full FORGE-AI utility pipeline processes utterance securely end to end", () => {
+test("full CLARION-AI utility pipeline processes utterance securely end to end", () => {
   const reg = new MCPToolRegistry();
   reg.register({ name: "book_cab", description: "Ride", parameters: { type: "object", properties: {} } }, "transit");
 
