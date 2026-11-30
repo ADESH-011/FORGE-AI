@@ -6,15 +6,13 @@ interface AvatarProps {
   className?: string;
 }
 
-// Generate deterministic vibrant gradients from name string
+// Generate deterministic Clarion Coral & Ink Navy gradients from name string
 function getGradientFromName(name: string): { bg: string; text: string } {
   const palettes = [
-    { bg: 'from-violet-600 via-purple-600 to-indigo-600', text: 'text-white' },
-    { bg: 'from-fuchsia-600 via-purple-600 to-violet-600', text: 'text-white' },
-    { bg: 'from-indigo-600 via-violet-600 to-cyan-500', text: 'text-white' },
-    { bg: 'from-violet-700 via-indigo-800 to-purple-950', text: 'text-violet-200' },
-    { bg: 'from-purple-600 via-pink-600 to-violet-500', text: 'text-white' },
-    { bg: 'from-violet-500 via-indigo-600 to-blue-600', text: 'text-white' }
+    { bg: 'from-[#FF5A4E] via-[#FF6F61] to-[#D93D32]', text: 'text-[#F4F1EA]' },
+    { bg: 'from-[#1D2740] via-[#141B2D] to-[#FF5A4E]', text: 'text-[#F4F1EA]' },
+    { bg: 'from-[#FF5A4E] via-[#E04338] to-[#192238]', text: 'text-[#F4F1EA]' },
+    { bg: 'from-[#24304E] via-[#192238] to-[#141B2D]', text: 'text-[#F4F1EA]' }
   ];
 
   let hash = 0;
@@ -30,7 +28,7 @@ function getInitials(name: string): string {
   if (parts.length >= 2) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
-  return (name.slice(0, 2) || 'FG').toUpperCase();
+  return (name.slice(0, 2) || 'CL').toUpperCase();
 }
 
 export const Avatar: React.FC<AvatarProps> = ({ name, size = 'md', className = '' }) => {
@@ -50,7 +48,6 @@ export const Avatar: React.FC<AvatarProps> = ({ name, size = 'md', className = '
       className={`relative inline-flex items-center justify-center rounded-2xl bg-gradient-to-tr ${palette.bg} ${palette.text} font-bold select-none shadow-sm flex-shrink-0 ${sizeClasses} ${className}`}
     >
       <span>{initials}</span>
-      {/* Subtle top inner reflection */}
       <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
     </div>
   );
