@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ThemeMode, AgoraConfig } from '../types';
-import { Moon, Sun, Settings, Volume2, User, ChevronDown } from 'lucide-react';
-import { ForgeIcon } from './ForgeIcon';
+import { Moon, Sun, Settings, Volume2, ChevronDown } from 'lucide-react';
+import { ClarionIcon } from './ClarionIcon';
 import { UserProfile } from './AuthModal';
 import { Avatar } from './Avatar';
 
@@ -14,6 +14,7 @@ interface NavbarProps {
   onOpenAuth: () => void;
   currentUser: UserProfile | null;
   volume: number;
+  onStartVoice?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -23,9 +24,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenSettings,
   onOpenAuth,
   currentUser,
-  volume
+  volume,
+  onStartVoice
 }) => {
-  const isPureBlack = theme === 'dark';
+  const isInkNavy = theme === 'dark';
   const [isRotating, setIsRotating] = useState(false);
 
   const handleThemeClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -36,107 +38,87 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className={`sticky top-0 z-40 w-full backdrop-blur-xl border-b transition-colors duration-300 ${
-      isPureBlack
-        ? 'bg-[#000000]/85 border-neutral-900 text-[#ededed]'
-        : 'bg-[#ffffff]/90 border-neutral-200 text-[#111111]'
+      isInkNavy
+        ? 'bg-[#141B2D]/85 border-[#F4F1EA]/10 text-[#F4F1EA]'
+        : 'bg-[#F4F1EA]/90 border-[#141B2D]/10 text-[#141B2D]'
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        
-        {/* Left: Brand Logo & Navigation Links */}
-        <div className="flex items-center gap-8">
-          <a href="#" className="flex items-center gap-3">
-            <ForgeIcon size={32} className="w-8 h-8" />
-            <span className={`font-extrabold text-xl tracking-tight ${
-              isPureBlack ? 'text-white' : 'text-neutral-900'
-            }`}>FORGE</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+        {/* Left: Clarion Brand Lockup */}
+        <a href="#" className="flex items-center gap-3 group flex-shrink-0">
+          <ClarionIcon size={34} className="w-8 h-8 transition-transform duration-200 group-hover:scale-105" />
+          <div className="flex flex-col leading-none">
+            <span className={`font-extrabold text-lg tracking-tight ${
+              isInkNavy ? 'text-[#F4F1EA]' : 'text-[#141B2D]'
+            }`}>Clarion</span>
+            <span className={`text-[9px] font-bold uppercase tracking-[0.18em] mt-0.5 ${
+              isInkNavy ? 'text-[#F4F1EA]/55' : 'text-[#141B2D]/55'
+            }`}>VOICE AI &amp; MCP</span>
+          </div>
+        </a>
+
+        {/* Center: Clean Editorial Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-7 text-xs font-semibold">
+          <a
+            href="#models"
+            className={`transition-colors flex items-center gap-1 ${
+              isInkNavy ? 'text-[#F4F1EA]/75 hover:text-[#F4F1EA]' : 'text-[#141B2D]/75 hover:text-[#141B2D]'
+            }`}
+          >
+            Models <ChevronDown className="w-3 h-3 opacity-60" />
           </a>
 
-          {/* SaaS Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-6 text-xs font-semibold">
-            <a
-              href="#studio"
-              className={`transition-colors flex items-center gap-1 ${
-                isPureBlack ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'
-              }`}
-            >
-              Products <ChevronDown className="w-3 h-3 text-neutral-500" />
-            </a>
-            
-            {/* Real-Time Voice AI */}
-            <a
-              href="#studio"
-              className={`bg-clip-text text-transparent font-bold flex items-center gap-1 ${
-                isPureBlack
-                  ? 'bg-gradient-to-r from-violet-400 to-fuchsia-400'
-                  : 'bg-gradient-to-r from-violet-600 to-fuchsia-600'
-              }`}
-            >
-              Real-Time Voice AI
-            </a>
+          <a
+            href="#capabilities"
+            className={`transition-colors flex items-center gap-1 ${
+              isInkNavy ? 'text-[#F4F1EA]/75 hover:text-[#F4F1EA]' : 'text-[#141B2D]/75 hover:text-[#141B2D]'
+            }`}
+          >
+            Capabilities
+          </a>
 
-            <a
-              href="#mcp"
-              className={`transition-colors flex items-center gap-1 ${
-                isPureBlack ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'
-              }`}
-            >
-              MCP Tools <ChevronDown className="w-3 h-3 text-neutral-500" />
-            </a>
+          <a
+            href="#studio"
+            className="text-[#FF5A4E] hover:text-[#ff766c] font-bold transition-colors"
+          >
+            Voice Studio
+          </a>
 
-            <a
-              href="#solutions"
-              className={`transition-colors flex items-center gap-1 ${
-                isPureBlack ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'
-              }`}
-            >
-              Solutions <ChevronDown className="w-3 h-3 text-neutral-500" />
-            </a>
+          <a
+            href="https://github.com/AgoraIO-Conversational-AI/recipe-agent-mcp"
+            target="_blank"
+            rel="noreferrer"
+            className={`transition-colors ${
+              isInkNavy ? 'text-[#F4F1EA]/75 hover:text-[#F4F1EA]' : 'text-[#141B2D]/75 hover:text-[#141B2D]'
+            }`}
+          >
+            Developers
+          </a>
 
-            <a
-              href="https://github.com/AgoraIO-Conversational-AI/recipe-agent-mcp"
-              target="_blank"
-              rel="noreferrer"
-              className={`transition-colors ${
-                isPureBlack ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'
-              }`}
-            >
-              Developers
-            </a>
-
-            <a
-              href="#pricing"
-              className={`transition-colors ${
-                isPureBlack ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'
-              }`}
-            >
-              Pricing
-            </a>
-
-            <a
-              href="#resources"
-              className={`transition-colors ${
-                isPureBlack ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'
-              }`}
-            >
-              Resources
-            </a>
-          </nav>
-        </div>
+          <a
+            href="#footer"
+            className={`transition-colors ${
+              isInkNavy ? 'text-[#F4F1EA]/75 hover:text-[#F4F1EA]' : 'text-[#141B2D]/75 hover:text-[#141B2D]'
+            }`}
+          >
+            Contact
+          </a>
+        </nav>
 
         {/* Right Action Controls */}
-        <div className="flex items-center gap-3">
-          
+        <div className="flex items-center gap-2.5 sm:gap-3">
+
           {/* Audio Volume Bar */}
           {agoraConnected && (
             <div className={`hidden md:flex items-center gap-2 text-[11px] ${
-              isPureBlack ? 'text-neutral-400' : 'text-neutral-600'
+              isInkNavy ? 'text-[#F4F1EA]/70' : 'text-[#141B2D]/70'
             }`}>
-              <Volume2 className="w-3.5 h-3.5 text-violet-500" />
+              <Volume2 className="w-3.5 h-3.5 text-[#FF5A4E]" />
               <div className={`w-12 h-1 rounded-full overflow-hidden ${
-                isPureBlack ? 'bg-neutral-800' : 'bg-neutral-200'
+                isInkNavy ? 'bg-[#F4F1EA]/15' : 'bg-[#141B2D]/15'
               }`}>
                 <div
-                  className="h-full bg-violet-600 transition-all duration-75 rounded-full"
+                  className="h-full bg-[#FF5A4E] transition-all duration-75 rounded-full"
                   style={{ width: `${Math.min(100, Math.round(volume * 150))}%` }}
                 />
               </div>
@@ -146,8 +128,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Login / Profile */}
           <button
             onClick={onOpenAuth}
-            className={`text-xs font-semibold transition-colors px-2 py-1 ${
-              isPureBlack ? 'text-neutral-300 hover:text-white' : 'text-neutral-800 hover:text-black'
+            className={`text-xs font-semibold transition-colors px-2 py-1 rounded-lg ${
+              isInkNavy ? 'text-[#F4F1EA]/80 hover:text-[#F4F1EA] hover:bg-[#F4F1EA]/5' : 'text-[#141B2D]/80 hover:text-[#141B2D] hover:bg-[#141B2D]/5'
             }`}
           >
             {currentUser ? (
@@ -164,12 +146,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={handleThemeClick}
             className={`p-2 rounded-full transition-all ${
-              isPureBlack ? 'hover:bg-neutral-900 text-amber-400' : 'hover:bg-neutral-100 text-violet-700'
+              isInkNavy
+                ? 'hover:bg-[#F4F1EA]/10 text-[#FF5A4E]'
+                : 'hover:bg-[#141B2D]/10 text-[#141B2D]'
             }`}
-            title="Toggle theme"
+            title={isInkNavy ? 'Switch to Pearl White Mode' : 'Switch to Ink Navy Mode'}
           >
             <div className={`transition-transform duration-500 ${isRotating ? 'rotate-[360deg] scale-110' : 'rotate-0'}`}>
-              {isPureBlack ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isInkNavy ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </div>
           </button>
 
@@ -177,19 +161,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={onOpenSettings}
             className={`p-2 rounded-full transition-colors ${
-              isPureBlack ? 'hover:bg-neutral-900 text-neutral-400 hover:text-white' : 'hover:bg-neutral-100 text-neutral-600 hover:text-black'
+              isInkNavy
+                ? 'hover:bg-[#F4F1EA]/10 text-[#F4F1EA]/70 hover:text-[#F4F1EA]'
+                : 'hover:bg-[#141B2D]/10 text-[#141B2D]/70 hover:text-[#141B2D]'
             }`}
-            title="Settings"
+            title="Clarion Settings"
           >
             <Settings className="w-4 h-4" />
           </button>
 
-          {/* Violet CTA Pill "Talk to Agent" */}
+          {/* Primary High-Contrast Pearl White / Ink Navy Top-Right CTA matching screenshot */}
           <a
             href="#studio"
-            className="px-4 py-2 rounded-full text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-md shadow-violet-600/25 transition-all whitespace-nowrap"
+            onClick={() => onStartVoice?.()}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shadow-sm ${
+              isInkNavy
+                ? 'bg-[#F4F1EA] hover:bg-white text-[#141B2D] shadow-[0_6px_20px_-6px_rgba(244,241,234,0.45)]'
+                : 'bg-[#141B2D] hover:bg-[#1D2740] text-[#F4F1EA] shadow-[0_6px_20px_-6px_rgba(20,27,45,0.45)]'
+            }`}
           >
-            Talk to Agent
+            Talk to Clarion
           </a>
 
         </div>
