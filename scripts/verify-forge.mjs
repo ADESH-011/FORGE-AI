@@ -6,4 +6,4 @@ const utilDirs = fs.readdirSync(path.join(process.cwd(), "src/utils"), { withFil
   .map((d) => d.name)
   .sort();
 
-console.log(`Verified ${utilDirs.length} FORGE-AI utility subsystems:`, utilDirs.join(", "));
+console.log(`Verified ${utilDirs.length} CLARION-AI utility subsystems:`, utilDirs.join(", "));
