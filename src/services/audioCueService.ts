@@ -1,4 +1,4 @@
-// Web Audio API Zero-Dependency Tactile Sound Synthesizer for Forge AI
+// Web Audio API Zero-Dependency Tactile Sound Synthesizer for Clarion AI
 
 class AudioCueService {
   private ctx: AudioContext | null = null;
@@ -6,7 +6,7 @@ class AudioCueService {
 
   constructor() {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('forge_sound_fx');
+      const stored = localStorage.getItem('clarion_sound_fx') ?? localStorage.getItem('forge_sound_fx');
       this.enabled = stored !== null ? stored === 'true' : true;
     }
   }
@@ -32,7 +32,7 @@ class AudioCueService {
   public setSoundEnabled(enabled: boolean) {
     this.enabled = enabled;
     if (typeof window !== 'undefined') {
-      localStorage.setItem('forge_sound_fx', String(enabled));
+      localStorage.setItem('clarion_sound_fx', String(enabled));
     }
   }
 
