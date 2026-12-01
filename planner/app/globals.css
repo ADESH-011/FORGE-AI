@@ -1,0 +1,572 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-normal-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-italic-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-sans-normal-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/dm-sans-normal-500.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/dm-sans-normal-600.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans-normal-700.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
+:root {
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --num: 'Space Grotesk', 'DM Sans', sans-serif;
+  --black: #000000;
+  --espresso: #1f150c;
+  --umber: #412d15;
+  --ivory: #e1dcc9;
+  --paper: #f1ecdf;
+  --paper-card: #f7f3e8;
+  --line: #bcae92;
+  --route: #2b326b;
+  --saffron: #c98427;
+  --muted: #5b4d3c;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--espresso);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cl-num {
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2.5px solid var(--route);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #412d15;
+  color: #e1dcc9;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: -90px;
+  left: 1rem;
+  background: var(--black);
+  color: var(--ivory);
+  padding: 0.65rem 1rem;
+  z-index: 60;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Editorial Dark Espresso & Pitch Black Masthead */
+.mast {
+  background: linear-gradient(180deg, #000000 0%, #1f150c 100%);
+  color: var(--ivory);
+  border-bottom: 2px solid var(--umber);
+}
+
+.mast-inner,
+.folio-inner {
+  width: min(92%, 1240px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.mast-inner {
+  min-height: 70px;
+  padding: 8px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--ivory);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--umber);
+  border: 1px solid rgba(225, 220, 201, 0.3);
+  transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.brand:hover .brand-mark {
+  transform: perspective(300px) rotateY(-12deg) rotateX(6deg);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  color: var(--ivory);
+}
+
+.brand-sub {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(225, 220, 201, 0.7);
+  margin-top: 3px;
+}
+
+.mast nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.2vw, 2.1rem);
+}
+
+.mast nav button {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(225, 220, 201, 0.85);
+}
+
+.mast nav button:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mast nav .ask-nav {
+  border: 1px solid rgba(225, 220, 201, 0.35);
+  background: var(--umber);
+  color: var(--ivory);
+  border-radius: 5px;
+  padding: 0.48rem 0.9rem;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 600;
+  transition: background-color 180ms, transform 180ms;
+}
+
+.mast nav .ask-nav:hover {
+  background: #533b1d;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Footer Colophon in Deep Espresso & Warm Ivory */
+.folio {
+  background: #1f150c;
+  color: var(--ivory);
+  border-top: 2px solid #000000;
+}
+
+.folio-inner {
+  padding: 22px 0 30px;
+  align-items: flex-start;
+}
+
+.folio-id,
+.folio-links,
+.folio-links summary {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.folio-id {
+  min-height: 36px;
+}
+
+.folio-id > span:first-of-type {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+}
+
+.folio-region {
+  font-size: 0.78rem;
+  border-left: 1px solid rgba(225, 220, 201, 0.25);
+  margin-left: 0.3rem;
+  padding-left: 0.8rem;
+  color: rgba(225, 220, 201, 0.75);
+}
+
+.folio-links {
+  position: relative;
+  align-items: baseline;
+  gap: 22px;
+}
+
+.folio-links button,
+.folio-links summary {
+  font-size: 0.82rem;
+  color: rgba(225, 220, 201, 0.85);
+}
+
+.folio-links button:hover,
+.folio-links summary:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.folio-links summary {
+  min-height: 35px;
+  list-style: none;
+}
+
+.folio-links summary::-webkit-details-marker {
+  display: none;
+}
+
+.folio-links details p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  max-width: 34ch;
+  margin: 8px 0;
+  color: rgba(225, 220, 201, 0.78);
+}
+
+.folio-links details a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--ivory);
+}
+
+/* Native Dialogs (Ask Clarion / How it works / Booking Review) */
+.desk-dialog {
+  margin: auto;
+  width: min(93vw, 520px);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 26px 26px;
+  border: 1.5px solid var(--umber);
+  border-radius: 6px;
+  color: var(--espresso);
+  background: var(--paper-card);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.desk-dialog::backdrop {
+  background: rgba(15, 10, 5, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dialog-kind {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--umber);
+}
+
+.icon-action {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--espresso);
+}
+
+.icon-action:hover {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+
+.desk-dialog h2 {
+  font: 400 2.75rem / 0.96 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+}
+
+.guide-intro,
+.guide-steps,
+.guide-transcript {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.guide-steps {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin: 0 0 18px;
+}
+
+.guide-steps li {
+  padding: 8px 0 10px 4px;
+}
+
+.guide-steps strong,
+.guide-steps span {
+  display: block;
+}
+
+.guide-steps span,
+.guide-intro {
+  color: var(--muted);
+}
+
+.guide-intro {
+  margin: 0 0 14px;
+}
+
+.guide-queries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.guide-queries button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  color: var(--espresso);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.guide-queries button:hover {
+  background: var(--umber);
+  color: var(--ivory);
+  border-color: var(--umber);
+}
+
+.guide-transcript {
+  max-height: 30dvh;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.guide-transcript > div:has(p) {
+  border-top: 1px solid var(--line);
+  margin: 13px 0 0;
+  padding: 11px 0 0;
+}
+
+.guide-transcript strong {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--route);
+}
+
+.guide-transcript p {
+  margin: 4px 0 0;
+}
+
+.desk-action {
+  background: var(--black);
+  color: var(--ivory);
+  border: 1px solid var(--umber);
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.desk-action:hover {
+  background: var(--umber);
+}
+
+.guide-input {
+  margin-top: 16px;
+  border: 1.5px solid var(--umber);
+  background: #fffdf8;
+  border-radius: 5px;
+  padding: 3px 6px 3px 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.guide-input input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 9px 0;
+  outline-offset: 0;
+  color: var(--espresso);
+}
+
+.guide-input button {
+  padding: 8px 10px;
+  border: 0;
+  background: var(--espresso);
+  color: var(--ivory);
+  border-radius: 4px;
+}
+
+.guide-input button:disabled {
+  opacity: 0.35;
+}
+
+@media (max-width: 700px) {
+  .mast-inner,
+  .folio-inner {
+    width: calc(100% - 32px);
+  }
+  .mast-inner {
+    min-height: 62px;
+  }
+  .brand-name {
+    font-size: 1.95rem;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .mast nav {
+    gap: 12px;
+  }
+  .mast .nav-how {
+    display: none;
+  }
+  .mast nav button {
+    font-size: 0.84rem;
+  }
+  .mast nav .ask-nav {
+    padding: 0.42rem 0.7rem;
+  }
+  .folio-inner {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .desk-dialog {
+    padding: 16px 18px 20px;
+  }
+}
+
+@media (max-width: 440px) {
+  .mast .nav-planner {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
