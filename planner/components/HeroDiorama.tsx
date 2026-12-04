@@ -1,7 +1,8 @@
 'use client';
 
-import { MapPin } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { HERO_SCENES } from '../lib/hero-scenes';
 import { FLEET_MODES, MODE_MEDIA } from '../lib/mode-media';
 import type { Mode } from '../lib/planner';
 
@@ -9,19 +10,35 @@ interface HeroDioramaProps {
   corridor?: 'delhi-local' | 'noida-jaipur';
 }
 
+const SLIDE_INTERVAL_MS = 3800;
+
 /**
  * Interactive tactile 3D diorama for the Clarion hero stage.
- * Layers city photography, a Deep Indigo/Saffron route plaque, and a
- * floating handcrafted papercraft vehicle model (Auto, Car, Bike, Train, Plane).
+ * Crossfades across 8 Indian morning-dawn corridor photographs one by one,
+ * paired with a Deep Indigo/Saffron route plaque and floating papercraft vehicle.
  */
 export default function HeroDiorama({ corridor = 'delhi-local' }: HeroDioramaProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [heroMode, setHeroMode] = useState<Mode>(corridor === 'noida-jaipur' ? 'rail' : 'auto');
-  const isJaipur = corridor === 'noida-jaipur';
+  const [sceneIndex, setSceneIndex] = useState<number>(corridor === 'noida-jaipur' ? 1 : 0);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [cycleSeed, setCycleSeed] = useState<number>(0);
 
   useEffect(() => {
     setHeroMode(corridor === 'noida-jaipur' ? 'rail' : 'auto');
+    setSceneIndex(corridor === 'noida-jaipur' ? 1 : 0);
+    setCycleSeed(seed => seed + 1);
   }, [corridor]);
+
+  useEffect(() => {
+    if (!isPlaying || typeof window === 'undefined') return;
+
+    const timer = window.setInterval(() => {
+      setSceneIndex(prev => (prev + 1) % HERO_SCENES.length);
+    }, SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isPlaying, cycleSeed]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -71,20 +88,41 @@ export default function HeroDiorama({ corridor = 'delhi-local' }: HeroDioramaPro
     };
   }, []);
 
+  const selectScene = (index: number) => {
+    const normalized = ((index % HERO_SCENES.length) + HERO_SCENES.length) % HERO_SCENES.length;
+    setSceneIndex(normalized);
+    setCycleSeed(seed => seed + 1);
+  };
+
+  const activeScene = HERO_SCENES[sceneIndex] ?? HERO_SCENES[0];
   const media = MODE_MEDIA[heroMode];
+  const counterLabel = `${String(sceneIndex + 1).padStart(2, '0')} / ${String(HERO_SCENES.length).padStart(2, '0')}`;
 
   return (
-    <figure className="cl-hero-figure" aria-label={`Illustrated 3D ${isJaipur ? 'Noida to Jaipur' : 'Delhi'} route diorama`}>
+    <figure className="cl-hero-figure" aria-label={`Illustrated 3D ${activeScene.city} route diorama`}>
       <div ref={stageRef} className="cl-diorama-stage">
         <div className="cl-diorama-card">
           <div className="cl-photo-mount">
-            <img
-              className="cl-city-photo"
-              src={isJaipur ? '/images/jaipur.jpg' : '/images/delhi.jpg'}
-              alt={isJaipur ? 'Morning light over Hawa Mahal in Jaipur' : 'Morning light over India Gate in New Delhi'}
-              fetchPriority="high"
-            />
+            {HERO_SCENES.map((scene, idx) => {
+              const active = idx === sceneIndex;
+              return (
+                <img
+                  key={scene.id}
+                  className={`cl-city-photo ${active ? 'is-active' : ''}`}
+                  src={scene.src}
+                  alt={scene.alt}
+                  aria-hidden={!active}
+                  loading="eager"
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                />
+              );
+            })}
             <div className="cl-photo-tint" aria-hidden="true" />
+            <div className="cl-scene-badge" aria-live="polite">
+              <span className="cl-scene-num cl-num">{counterLabel}</span>
+              <span className="cl-scene-sep" aria-hidden="true">·</span>
+              <span>{activeScene.city}</span>
+            </div>
             <svg
               className="cl-route-spline"
               viewBox="0 0 420 260"
@@ -94,28 +132,28 @@ export default function HeroDiorama({ corridor = 'delhi-local' }: HeroDioramaPro
             >
               <path
                 d="M52 204C118 192 152 142 222 128C284 116 322 78 368 58"
-                stroke="#2B326B"
+                stroke="#233B57"
                 strokeWidth="4.5"
                 strokeLinecap="round"
                 strokeDasharray="8 7"
                 className="cl-spline-dash"
               />
-              <circle cx="52" cy="204" r="7.5" fill="#E1DCC9" stroke="#2B326B" strokeWidth="3" />
-              <circle cx="368" cy="58" r="8" fill="#C98427" stroke="#1F150C" strokeWidth="2.5" />
+              <circle cx="52" cy="204" r="7.5" fill="#FBF3D1" stroke="#233B57" strokeWidth="3" />
+              <circle cx="368" cy="58" r="8" fill="#9E471E" stroke="#141310" strokeWidth="2.5" />
             </svg>
           </div>
 
           <div className="cl-route-plaque" aria-hidden="true">
             <div className="cl-plaque-row">
               <span className="cl-plaque-dot cl-dot-indigo" />
-              <span className="cl-plaque-stop">{isJaipur ? 'Noida Sector 62' : 'NDLS · Ajmeri Gate'}</span>
-              <span className="cl-plaque-time cl-num">{isJaipur ? '09:12' : '09:05'}</span>
+              <span className="cl-plaque-stop">{activeScene.origin}</span>
+              <span className="cl-plaque-time cl-num">{activeScene.originTime}</span>
             </div>
             <div className="cl-plaque-rail" />
             <div className="cl-plaque-row">
               <span className="cl-plaque-dot cl-dot-saffron" />
-              <span className="cl-plaque-stop">{isJaipur ? 'C-Scheme, Jaipur' : 'Habitat Centre · Gate 3'}</span>
-              <span className="cl-plaque-time cl-num">{isJaipur ? '13:40' : '09:28'}</span>
+              <span className="cl-plaque-stop">{activeScene.destination}</span>
+              <span className="cl-plaque-time cl-num">{activeScene.destinationTime}</span>
             </div>
             <div className="cl-plaque-meta">
               <span className="cl-plaque-mode">{media.shortLabel} preview</span>
@@ -132,6 +170,62 @@ export default function HeroDiorama({ corridor = 'delhi-local' }: HeroDioramaPro
             height={110}
           />
         </div>
+      </div>
+
+      {/* Corridor photography switcher */}
+      <div className="cl-scene-switcher" aria-label="Indian dawn corridor photography reel">
+        <div className="cl-scene-controls">
+          <button
+            type="button"
+            className="cl-scene-nav"
+            aria-label="Previous corridor scene"
+            onClick={() => selectScene(sceneIndex - 1)}
+          >
+            <ChevronLeft size={14} aria-hidden="true" />
+          </button>
+
+          <div className="cl-scene-dots" role="tablist" aria-label="Choose city scene">
+            {HERO_SCENES.map((scene, idx) => {
+              const active = idx === sceneIndex;
+              return (
+                <button
+                  key={scene.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`${idx + 1} of ${HERO_SCENES.length}: ${scene.landmark}, ${scene.city}`}
+                  title={`${scene.landmark}, ${scene.city}`}
+                  className={`cl-scene-dot ${active ? 'is-active' : ''} ${active && isPlaying ? 'is-playing' : ''}`}
+                  onClick={() => selectScene(idx)}
+                >
+                  {active && <span key={`${sceneIndex}-${cycleSeed}-${isPlaying}`} className="cl-scene-dot-fill" />}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="cl-scene-nav"
+            aria-label="Next corridor scene"
+            onClick={() => selectScene(sceneIndex + 1)}
+          >
+            <ChevronRight size={14} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            className="cl-scene-nav"
+            aria-pressed={!isPlaying}
+            aria-label={isPlaying ? 'Pause scene reel' : 'Play scene reel'}
+            title={isPlaying ? 'Pause automatic switching' : 'Resume automatic switching'}
+            onClick={() => setIsPlaying(p => !p)}
+          >
+            {isPlaying ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+          </button>
+        </div>
+
+        <span className="cl-scene-landmark">{activeScene.landmark}</span>
       </div>
 
       {/* Interactive papercraft fleet switcher */}
@@ -157,11 +251,9 @@ export default function HeroDiorama({ corridor = 'delhi-local' }: HeroDioramaPro
       <figcaption className="cl-hero-caption">
         <span>
           <MapPin size={13} aria-hidden="true" />
-          {isJaipur ? 'Noida Sector 62 → Jaipur corridor' : 'India Gate, New Delhi — sample corridor'}
+          {activeScene.caption}
         </span>
-        <span className="cl-caption-note">
-          {isJaipur ? 'Editorial study created for Clarion' : 'Photo: Sachin Ghai (CC BY-SA 4.0)'}
-        </span>
+        <span className="cl-caption-note">{activeScene.credit}</span>
       </figcaption>
     </figure>
   );
