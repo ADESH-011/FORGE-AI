@@ -100,7 +100,7 @@ export default function TravelDesk({ initialTrip }: { initialTrip: TripInput }) 
     <a href="#main-content" className="skip-link">Skip to trip planner</a>
     <header className="mast"><div className="mast-inner">
       <a className="brand" href="/" aria-label="Clarion home" onClick={e => { e.preventDefault(); home(); }}>
-        <span className="brand-mark"><img src="/icon.svg" width="24" height="24" alt=""/></span>
+        <span className="brand-mark"><img src="/icon.svg" width="36" height="36" alt=""/></span>
         <span className="brand-text">
           <span className="brand-name">Clarion</span>
           <span className="brand-sub">India Wayfinder</span>
