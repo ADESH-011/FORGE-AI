@@ -5,13 +5,16 @@ module.exports = {
     extend: {
       colors: {
         clarion: {
-          black: '#000000',
-          espresso: '#1F150C',
-          umber: '#412D15',
-          ivory: '#E1DCC9',
-          paper: '#F2EDE0',
-          indigo: '#2B326B',
-          saffron: '#C98427',
+          black: '#141310',
+          espresso: '#1F1E1A',
+          umber: '#6B6458',
+          taupe: '#B6AE9F',
+          sage: '#C5C7BC',
+          ivory: '#C5C7BC',
+          paper: '#DEDED1',
+          cream: '#FBF3D1',
+          indigo: '#233B57',
+          saffron: '#9E471E',
         },
       },
       fontFamily: {
