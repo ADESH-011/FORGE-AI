@@ -56,16 +56,18 @@
   --serif: 'Instrument Serif', Georgia, serif;
   --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   --num: 'Space Grotesk', 'DM Sans', sans-serif;
-  --black: #000000;
-  --espresso: #1f150c;
-  --umber: #412d15;
-  --ivory: #e1dcc9;
-  --paper: #f1ecdf;
-  --paper-card: #f7f3e8;
-  --line: #bcae92;
-  --route: #2b326b;
-  --saffron: #c98427;
-  --muted: #5b4d3c;
+  --black: #141310;
+  --espresso: #1F1E1A;
+  --umber: #6B6458;
+  --taupe: #B6AE9F;
+  --sage: #C5C7BC;
+  --ivory: #C5C7BC;
+  --paper: #DEDED1;
+  --paper-card: #FBF3D1;
+  --line: #B6AE9F;
+  --route: #233B57;
+  --saffron: #9E471E;
+  --muted: #4A463F;
   color-scheme: light;
 }
 
@@ -125,8 +127,8 @@ select:focus-visible {
 }
 
 ::selection {
-  background: #412d15;
-  color: #e1dcc9;
+  background: #233B57;
+  color: #FBF3D1;
 }
 
 main:focus {
@@ -138,7 +140,7 @@ main:focus {
   top: -90px;
   left: 1rem;
   background: var(--black);
-  color: var(--ivory);
+  color: var(--paper);
   padding: 0.65rem 1rem;
   z-index: 60;
   border-radius: 3px;
@@ -150,11 +152,11 @@ main:focus {
   top: 10px;
 }
 
-/* Editorial Dark Espresso & Pitch Black Masthead */
+/* Warm Taupe & Mineral Stone Editorial Masthead */
 .mast {
-  background: linear-gradient(180deg, #000000 0%, #1f150c 100%);
-  color: var(--ivory);
-  border-bottom: 2px solid var(--umber);
+  background: #B6AE9F;
+  color: var(--espresso);
+  border-bottom: 1.5px solid #8D8475;
 }
 
 .mast-inner,
@@ -177,7 +179,7 @@ main:focus {
   align-items: center;
   gap: 0.7rem;
   text-decoration: none;
-  color: var(--ivory);
+  color: var(--espresso);
 }
 
 .brand-mark {
@@ -186,9 +188,16 @@ main:focus {
   width: 36px;
   height: 36px;
   border-radius: 6px;
-  background: var(--umber);
-  border: 1px solid rgba(225, 220, 201, 0.3);
+  overflow: hidden;
+  background: var(--espresso);
+  border: 1px solid #4A463F;
   transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand:hover .brand-mark {
@@ -206,7 +215,7 @@ main:focus {
   font-size: 2.25rem;
   line-height: 0.88;
   letter-spacing: -0.05em;
-  color: var(--ivory);
+  color: var(--espresso);
 }
 
 .brand-sub {
@@ -214,7 +223,7 @@ main:focus {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(225, 220, 201, 0.7);
+  color: #2B2924;
   margin-top: 3px;
 }
 
@@ -229,20 +238,20 @@ main:focus {
   background: none;
   padding: 8px 0;
   font-size: 0.88rem;
-  font-weight: 500;
-  color: rgba(225, 220, 201, 0.85);
+  font-weight: 600;
+  color: var(--espresso);
 }
 
 .mast nav button:hover {
-  color: var(--ivory);
+  color: var(--route);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .mast nav .ask-nav {
-  border: 1px solid rgba(225, 220, 201, 0.35);
-  background: var(--umber);
-  color: var(--ivory);
+  border: 1.5px solid var(--umber);
+  background: #FBF3D1;
+  color: var(--espresso);
   border-radius: 5px;
   padding: 0.48rem 0.9rem;
   display: inline-flex;
@@ -253,16 +262,16 @@ main:focus {
 }
 
 .mast nav .ask-nav:hover {
-  background: #533b1d;
+  background: var(--paper);
   text-decoration: none;
   transform: translateY(-1px);
 }
 
-/* Footer Colophon in Deep Espresso & Warm Ivory */
+/* Footer Colophon in Warm Taupe & Mineral Ink */
 .folio {
-  background: #1f150c;
-  color: var(--ivory);
-  border-top: 2px solid #000000;
+  background: #B6AE9F;
+  color: var(--espresso);
+  border-top: 1.5px solid #8D8475;
 }
 
 .folio-inner {
@@ -286,15 +295,15 @@ main:focus {
   font-family: var(--serif);
   font-size: 1.55rem;
   letter-spacing: -0.03em;
-  color: var(--ivory);
+  color: var(--espresso);
 }
 
 .folio-region {
   font-size: 0.78rem;
-  border-left: 1px solid rgba(225, 220, 201, 0.25);
+  border-left: 1px solid #6B6458;
   margin-left: 0.3rem;
   padding-left: 0.8rem;
-  color: rgba(225, 220, 201, 0.75);
+  color: #2B2924;
 }
 
 .folio-links {
@@ -306,12 +315,13 @@ main:focus {
 .folio-links button,
 .folio-links summary {
   font-size: 0.82rem;
-  color: rgba(225, 220, 201, 0.85);
+  font-weight: 500;
+  color: var(--espresso);
 }
 
 .folio-links button:hover,
 .folio-links summary:hover {
-  color: var(--ivory);
+  color: var(--route);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -330,13 +340,13 @@ main:focus {
   line-height: 1.55;
   max-width: 34ch;
   margin: 8px 0;
-  color: rgba(225, 220, 201, 0.78);
+  color: #2B2924;
 }
 
 .folio-links details a {
   text-decoration: underline;
   text-underline-offset: 2px;
-  color: var(--ivory);
+  color: var(--route);
 }
 
 /* Native Dialogs (Ask Clarion / How it works / Booking Review) */
@@ -347,15 +357,15 @@ main:focus {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 22px 26px 26px;
-  border: 1.5px solid var(--umber);
+  border: 2px solid var(--umber);
   border-radius: 6px;
   color: var(--espresso);
   background: var(--paper-card);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 70px rgba(31, 30, 26, 0.28);
 }
 
 .desk-dialog::backdrop {
-  background: rgba(15, 10, 5, 0.65);
+  background: rgba(31, 30, 26, 0.48);
   backdrop-filter: blur(2px);
 }
 
@@ -473,8 +483,8 @@ main:focus {
 }
 
 .desk-action {
-  background: var(--black);
-  color: var(--ivory);
+  background: var(--espresso);
+  color: var(--paper);
   border: 1px solid var(--umber);
   padding: 10px 16px;
   border-radius: 4px;
@@ -490,7 +500,7 @@ main:focus {
 .guide-input {
   margin-top: 16px;
   border: 1.5px solid var(--umber);
-  background: #fffdf8;
+  background: #FFFDF0;
   border-radius: 5px;
   padding: 3px 6px 3px 12px;
   display: flex;
@@ -512,7 +522,7 @@ main:focus {
   padding: 8px 10px;
   border: 0;
   background: var(--espresso);
-  color: var(--ivory);
+  color: var(--paper);
   border-radius: 4px;
 }
 
