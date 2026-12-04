@@ -3,9 +3,9 @@
 }
 
 .cl-results-ribbon {
-  background: linear-gradient(180deg, #000000 0%, #1f150c 100%);
-  color: var(--ivory);
-  border-bottom: 2px solid var(--umber);
+  background: linear-gradient(180deg, #B6AE9F 0%, #C5C7BC 100%);
+  color: var(--espresso);
+  border-bottom: 1.5px solid #8D8475;
   padding: 20px 0 24px;
 }
 
@@ -35,16 +35,17 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid rgba(225, 220, 201, 0.3);
-  background: transparent;
-  color: var(--ivory);
+  border: 1.5px solid var(--umber);
+  background: var(--paper);
+  color: var(--espresso);
   border-radius: 4px;
   padding: 5px 10px;
   font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .cl-back-btn:hover {
-  background: var(--umber);
+  background: var(--paper-card);
 }
 
 .cl-demo-pill {
@@ -52,8 +53,9 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--black);
-  background: var(--saffron);
+  color: var(--espresso);
+  background: var(--paper-card);
+  border: 1px solid var(--umber);
   border-radius: 3px;
   padding: 2px 8px;
   margin-bottom: 6px;
@@ -65,23 +67,23 @@
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   line-height: 1.08;
   margin: 0 0 6px;
-  color: var(--ivory);
+  color: var(--espresso);
   overflow-wrap: anywhere;
 }
 
 .cl-route-summary p {
   margin: 0;
   font-size: 0.88rem;
-  color: rgba(225, 220, 201, 0.78);
+  color: #2B2924;
 }
 
 .cl-guide-trigger {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--ivory);
+  background: var(--paper-card);
   color: var(--espresso);
-  border: 1px solid var(--umber);
+  border: 1.5px solid var(--umber);
   border-radius: 5px;
   padding: 9px 14px;
   font-size: 0.88rem;
@@ -89,7 +91,7 @@
 }
 
 .cl-guide-trigger:hover {
-  background: #fffdf8;
+  background: #FFFDF0;
 }
 
 .cl-results-shell {
@@ -134,18 +136,18 @@
 }
 
 .cl-badge-saffron {
-  background: var(--saffron);
-  color: var(--black);
+  background: #9E471E;
+  color: #FBF3D1;
 }
 
 .cl-badge-ink {
   background: var(--espresso);
-  color: var(--ivory);
+  color: #FBF3D1;
 }
 
 .cl-badge-indigo {
   background: var(--route);
-  color: var(--ivory);
+  color: #FBF3D1;
 }
 
 .cl-badge-warn {
@@ -291,20 +293,20 @@
 }
 
 .cl-seg-wait {
-  background: #dfd5bf;
+  background: #B6AE9F;
   color: var(--espresso);
 }
 
 .cl-seg-transfer {
-  background: var(--saffron);
-  color: var(--black);
+  background: var(--umber);
+  color: #FBF3D1;
 }
 
 .cl-seg-ride,
 .cl-seg-rail,
 .cl-seg-flight {
   background: var(--route);
-  color: var(--ivory);
+  color: #FBF3D1;
 }
 
 .cl-timeline-text {
@@ -379,9 +381,9 @@
 }
 
 .cl-primary-btn {
-  background: var(--black);
-  color: var(--ivory);
-  border: 2px solid var(--umber);
+  background: var(--espresso);
+  color: #FBF3D1;
+  border: 2px solid var(--black);
   border-radius: 5px;
   padding: 10px 18px;
   font-size: 0.92rem;
@@ -390,7 +392,7 @@
 
 .cl-primary-btn:hover:not(:disabled) {
   background: var(--umber);
-  border-color: var(--saffron);
+  border-color: var(--black);
 }
 
 .cl-secondary-btn,
@@ -410,7 +412,7 @@
 
 .cl-uber-link:hover,
 .cl-secondary-btn:hover {
-  background: #eae4d2;
+  background: var(--paper);
 }
 
 .cl-provenance {
@@ -449,7 +451,7 @@
 
 .cl-priority-bar button.is-active {
   background: var(--espresso);
-  color: var(--ivory);
+  color: #FBF3D1;
 }
 
 .cl-suggestion-box,
@@ -458,8 +460,8 @@
   gap: 10px;
   align-items: flex-start;
   padding: 12px 14px;
-  background: #fdf4e2;
-  border: 1.5px solid var(--saffron);
+  background: var(--paper);
+  border: 1.5px solid var(--umber);
   border-radius: 6px;
   font-size: 0.9rem;
 }
@@ -501,7 +503,7 @@
 
 .cl-option-card.is-selected {
   border: 2px solid var(--route);
-  box-shadow: 0 8px 20px rgba(43, 50, 107, 0.14);
+  box-shadow: 0 8px 20px rgba(35, 59, 87, 0.14);
 }
 
 .cl-option-card.is-disabled-card {
@@ -556,8 +558,8 @@
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 3px;
-  background: var(--saffron);
-  color: var(--black);
+  background: #9E471E;
+  color: #FBF3D1;
 }
 
 .cl-tag-neutral {
@@ -644,7 +646,7 @@
   min-width: 0;
   padding: 8px 10px;
   border: 1.5px solid var(--line);
-  background: #fffdf8;
+  background: #FFFDF0;
   border-radius: 5px;
   font-size: 0.9rem;
   color: var(--espresso);
@@ -676,7 +678,7 @@
 
 .cl-firstmile-pills button.is-active {
   background: var(--route);
-  color: var(--ivory);
+  color: #FBF3D1;
   border-color: var(--route);
 }
 
@@ -687,8 +689,8 @@
   align-items: flex-start;
   padding: 10px 12px;
   border-radius: 5px;
-  background: #fdf4e2;
-  border: 1px solid var(--saffron);
+  background: var(--paper);
+  border: 1px solid var(--umber);
   font-size: 0.85rem;
   margin-bottom: 14px;
 }
@@ -755,7 +757,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 8px 10px;
-  background: #fffdf8;
+  background: #FFFDF0;
   border: 1px solid var(--line);
   border-radius: 5px;
   font-size: 0.83rem;
@@ -791,7 +793,7 @@
   padding: 8px 10px;
   border: 1.5px solid var(--line);
   border-radius: 5px;
-  background: #fffdf8;
+  background: #FFFDF0;
   font-weight: 500;
 }
 
